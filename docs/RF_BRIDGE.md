@@ -84,7 +84,7 @@ cc1101:
   cs_pin: GPIO5
   frequency: 303.875MHz
   modulation_type: ASK/OOK
-  output_power: 10
+  output_power: 11
 
 remote_transmitter:
   id: rf_tx
@@ -124,7 +124,7 @@ radio_frequency:
    - `Chip ID: 0x0014`
    - `Frequency: 303875008 Hz`
    - `Modulation: ASK/OOK`
-   - `Output Power: ~9.6–10 dBm`
+   - `Output Power: 10.6 dBm`
 3. If SPI initialization fails or `Chip ID` reads `0x0000` / `0xFFFF`, unplug USB and double-check `3V3`, `GND`, `SCK` (`GPIO18`), `MISO` (`GPIO19`), `MOSI` (`GPIO23`), and `CSN` (`GPIO5`)—swapped `MISO`/`MOSI` or a loose jumper on the 2×4 CC1101 header is the most common culprit.
 
 ---
@@ -140,7 +140,17 @@ radio_frequency:
 
 ---
 
-## 6. Optional: Quick RX Sanity Check
+## 6. Placement & Antenna Orientation
+
+Because 433 MHz-matched CC1101 modules give up some RF efficiency at 303.875 MHz, antenna orientation can make a dramatic difference (easily 6–15 dB):
+
+- **Don't point the tip at the fan:** A whip antenna radiates strongest **perpendicular to the shaft** (a donut-shaped pattern around the rod) and has a deep **null straight off the tip**. Aim the broad side of the whip toward the fan(s).
+- **Try horizontal orientation first:** Ceiling fan receivers typically have their wire antenna tucked **horizontally** inside the ceiling canopy. Laying the proxy's whip **horizontally** (parallel to the ceiling, with its broad side facing the far fan) better matches that polarization than standing it straight up vertically. If a fan is still marginal, rotate the horizontal whip 90° to align with the canopy wire's direction.
+- **If you need more reach through walls:** Cheap "315 MHz" rubber ducky antennas are frequently relabeled 433 MHz coils. A plain quarter-wave wire cut to **~23.5 cm (9.25 in)** on an SMA connector is tuned directly to 303.875 MHz—or you can simply run a second inexpensive bridge in the other room.
+
+---
+
+## 7. Optional: Quick RX Sanity Check
 
 If you want to verify your bridge is hearing your Minka Aire RC400 remote before installing the integration:
 
