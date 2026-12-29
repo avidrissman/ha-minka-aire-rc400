@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "light": {
+      "downlight": {
+        "default": "mdi:ceiling-fan-light"
+      },
+      "light": {
+        "default": "mdi:ceiling-fan-light"
+      },
+      "uplight": {
+        "default": "mdi:wall-sconce-flat"
+      }
+    }
+  },
+  "services": {
+    "hold_light": {
+      "service": "mdi:brightness-6"
+    },
+    "sync_state": {
+      "service": "mdi:sync"
+    }
+  }
+}

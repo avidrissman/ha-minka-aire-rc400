@@ -1,0 +1,175 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A Minka Aire RC400 fan with this DIP code is already configured on this transmitter.",
+      "no_compatible_transmitters": "No RF transmitter supporting {frequency} ({modulation}) was found. Make sure your 303.875 MHz RF bridge is set up in Home Assistant.",
+      "no_transmitters": "No Radio Frequency transmitters are configured in Home Assistant. Set up an ESPHome RF proxy first.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    },
+    "error": {
+      "invalid_dip_code": "Enter exactly 5 binary digits (0 or 1), e.g. 11011."
+    },
+    "progress": {
+      "detect_remote": "Listening on your RF receiver... Press any button on your Minka Aire RC400 remote."
+    },
+    "step": {
+      "confirm_detected": {
+        "data": {
+          "dimmer_mode": "Dimmer mode enabled (Dimmer / On-Off switch)",
+          "dip_code": "5-bit DIP switch code"
+        },
+        "data_description": {
+          "dimmer_mode": "Bit 6 of the RC400 frame. Matches the Dimmer / On-Off switch inside the remote's battery compartment.",
+          "dip_code": "Bits 1-5 of the RC400 frame (left-to-right DIP switches: 1 = up/on, 0 = down/off)."
+        },
+        "description": "Detected an RC400 remote signal with DIP code **{dip_code}** and switch mode **{dimmer_mode}**. Review or adjust these values below and click Submit to add the fan.",
+        "title": "Remote detected"
+      },
+      "detect_timeout": {
+        "description": "No Minka Aire RC400 signal was received within 30 seconds. Make sure your remote has working batteries and is within range of your 303.875 MHz RF receiver.",
+        "menu_options": {
+          "detect_remote": "Try detecting again",
+          "manual_dip": "Enter DIP switches manually"
+        },
+        "title": "No remote signal detected"
+      },
+      "dip_method": {
+        "description": "Choose how to configure your fan's 5-bit DIP switch address and dimmer switch setting.",
+        "menu_options": {
+          "detect_remote": "Detect automatically from remote",
+          "manual_dip": "Enter DIP switches manually"
+        },
+        "title": "Configure remote DIP code"
+      },
+      "manual_dip": {
+        "data": {
+          "dimmer_mode": "Dimmer mode enabled (Dimmer / On-Off switch)",
+          "dip_code": "5-bit DIP switch code"
+        },
+        "data_description": {
+          "dimmer_mode": "Enable if the Dimmer / On-Off switch inside the remote's battery compartment is set to Dimmer (CFL/incandescent dimming). Disable if set to On/Off.",
+          "dip_code": "The 5 pairing DIP switches inside the remote's battery compartment, read left to right (1 = up/on, 0 = down/off), e.g. 11011."
+        },
+        "description": "Enter the DIP switch settings from the battery compartment of your RC400 remote.",
+        "title": "Enter DIP switch settings"
+      },
+      "reconfigure": {
+        "data": {
+          "dimmer_mode": "Dimmer mode enabled (Dimmer / On-Off switch)",
+          "dip_code": "5-bit DIP switch code",
+          "light_mode": "Light configuration",
+          "receiver": "RF receiver (optional, for remote sync)",
+          "transmitter": "RF transmitter"
+        },
+        "data_description": {
+          "dimmer_mode": "Enable if the Dimmer / On-Off switch on the remote is set to Dimmer; disable if set to On/Off.",
+          "dip_code": "The 5 pairing DIP switches read left to right (1 = up/on, 0 = down/off), e.g. 11011.",
+          "light_mode": "For single-light fans, both Top and Bottom light buttons on the physical remote toggle the same light. For dual-light fans, Downlight and Uplight are tracked independently.",
+          "receiver": "Optional 303.875 MHz RF receiver used to keep Home Assistant state in sync when you use the physical RC400 remote.",
+          "transmitter": "The 303.875 MHz RF transmitter entity used to send commands to this fan."
+        },
+        "description": "Update the RF bridge, DIP switch settings, or light configuration for this fan.",
+        "title": "Reconfigure Minka Aire RC400 fan"
+      },
+      "user": {
+        "data": {
+          "light_mode": "Light configuration",
+          "name": "Fan name",
+          "receiver": "RF receiver (optional, for remote sync)",
+          "transmitter": "RF transmitter"
+        },
+        "data_description": {
+          "light_mode": "Choose whether this fan has one light (both remote light buttons toggle it), separate downlight and uplight, or no light.",
+          "name": "Friendly name for this ceiling fan (for example, Bedroom Fan).",
+          "receiver": "Optional 303.875 MHz RF receiver to auto-detect your remote's DIP code and keep state in sync when the physical remote is used.",
+          "transmitter": "The 303.875 MHz RF transmitter entity used to send commands to this fan."
+        },
+        "description": "Select the 303.875 MHz RF bridge and light configuration for your Minka Aire RC400 ceiling fan.",
+        "title": "Add Minka Aire RC400 fan"
+      }
+    }
+  },
+  "entity": {
+    "light": {
+      "downlight": {
+        "name": "Downlight"
+      },
+      "light": {
+        "name": "Light"
+      },
+      "uplight": {
+        "name": "Uplight"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Device {device_id} was not found in the device registry."
+    },
+    "device_not_loaded": {
+      "message": "Minka Aire RC400 device {device_id} is not currently loaded."
+    },
+    "no_light_configured": {
+      "message": "This Minka Aire RC400 fan is configured with no light."
+    }
+  },
+  "selector": {
+    "light_mode": {
+      "options": {
+        "dual": "Dual lights (separate downlight & uplight)",
+        "none": "No light",
+        "single": "Single light (both remote light buttons toggle it)"
+      }
+    }
+  },
+  "services": {
+    "hold_light": {
+      "description": "Transmit a sustained light-button press to ramp light brightness on dimmer-enabled fans.",
+      "fields": {
+        "device_id": {
+          "description": "The Minka Aire RC400 fan device.",
+          "name": "Fan device"
+        },
+        "duration_ms": {
+          "description": "How long to hold the light button in milliseconds (500-5000 ms).",
+          "name": "Hold duration"
+        },
+        "light": {
+          "description": "Which light button to hold (downlight or uplight; single-light fans always use downlight).",
+          "name": "Light"
+        }
+      },
+      "name": "Hold light (dim)"
+    },
+    "sync_state": {
+      "description": "Update Home Assistant's tracked state for a Minka Aire RC400 fan without sending any RF signal. Useful if a toggle command (light or direction) gets out of sync with the physical fan.",
+      "fields": {
+        "device_id": {
+          "description": "The Minka Aire RC400 fan device to resynchronize.",
+          "name": "Fan device"
+        },
+        "direction": {
+          "description": "Actual fan rotation direction.",
+          "name": "Direction"
+        },
+        "downlight_on": {
+          "description": "Actual on/off state of the downlight (dual-light mode).",
+          "name": "Downlight state"
+        },
+        "fan_speed": {
+          "description": "Actual fan speed (0 for off, 1-6 for speed levels).",
+          "name": "Fan speed"
+        },
+        "light_on": {
+          "description": "Actual on/off state of the light (single-light mode).",
+          "name": "Light state"
+        },
+        "uplight_on": {
+          "description": "Actual on/off state of the uplight (dual-light mode).",
+          "name": "Uplight state"
+        }
+      },
+      "name": "Sync assumed state"
+    }
+  }
+}

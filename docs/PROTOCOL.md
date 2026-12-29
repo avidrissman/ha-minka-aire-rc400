@@ -109,26 +109,3 @@ DIP = `11011` (`0x1B`), Dimmer = `1`, Command = Top Light (`001001` / `0x09`):
    -667, 333, -667, 333, -667, 333, -667, 333, -667, 333, -667, 333]
   ```
 
-## 6. Home Assistant Core `radio_frequency` Integration Notes
-
-Target architecture: a HACS custom integration built on Home Assistant Core's native `radio_frequency` platform (introduced in HA Core 2026.x, backed by ESPHome's `radio_frequency: platform: ir_rf_proxy`).
-
-### RF Proxy Setup (Reference ESPHome Config)
-An ESP32 + CC1101 module configured with `frequency: 303.875MHz`, `modulation_type: ASK/OOK`, `output_power: 10`, and two `radio_frequency` `ir_rf_proxy` entries (one for `remote_transmitter_id` and one for `remote_receiver_id`—ESPHome's `ir_rf_proxy` schema requires exactly one per entry) exposes two native entities in HA:
-- `radio_frequency.<device>_rf_transmitter`
-- `radio_frequency.<device>_rf_receiver`
-
-### Integration Design Considerations
-1. **Transmitter / Receiver Selection (Config Flow):**
-   - Query `radio_frequency` entities whose `supported_frequency_ranges` include `303.875 MHz` (303,875,000 Hz) so multi-frequency homes with multiple RF proxies automatically filter to the right 303 MHz bridge.
-   - Allow optionally pairing an RX entity (`radio_frequency.*_rf_receiver`) alongside the TX entity.
-2. **Passive RX State Sync:**
-   - Because Minka Aire fans are 1-way RF (no telemetry back from the fan), listening to incoming raw frames on the paired `rf_receiver` lets the integration decode physical RC400 remote presses matching a configured fan's 5-bit DIP address and keep HA's optimistic state in sync (fan speed/power, direction toggle, light toggle).
-   - Deduplicate consecutive identical frames within a single button press burst (and use the trailing `0x00` release frames or a debounce timeout to distinguish a tap from a hold!).
-   - Also filter/ignore self-transmitted frames if the proxy echoes or if multiple receivers are nearby.
-3. **Device / Entity Modeling:**
-   - **Config per fan:** Name, 5-bit DIP code (`00000`–`11111`), `dimmer_mode` boolean (Bit 6 default), light configuration (none / single downlight / uplight + downlight).
-   - **Fan entity (`fan`):** 6 discrete speeds (`speed_count = 6`, percentage steps), `TURN_ON` / `TURN_OFF` / `SET_SPEED` / `DIRECTION` (`Reverse` is a toggle command—store optimistic direction, plus provide a way to re-sync if out of sync).
-   - **Light entity (`light`):** Toggle-only RF command (`0x01` / `0x09`) means HA tracks optimistic `is_on` state (with `assumed_state = True`, or user-selectable optimistic toggle / state resync action). Dimming via RF is open-loop ramp-while-held, so starting with clean on/off toggle (and optional dim-step / hold actions later) avoids drift.
-4. **HACS Readiness:**
-   - Standard `custom_components/<domain>/` layout with `manifest.json` (declaring `"dependencies": ["radio_frequency"]`), `config_flow.py`, `hacs.json`, tests (`pytest-homeassistant-custom-component`), and `PROTOCOL.md`.

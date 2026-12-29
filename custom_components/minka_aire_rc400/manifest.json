@@ -1,0 +1,12 @@
+{
+  "domain": "minka_aire_rc400",
+  "name": "Minka Aire RC400",
+  "codeowners": ["@avidrissman"],
+  "config_flow": true,
+  "dependencies": ["radio_frequency"],
+  "documentation": "https://github.com/avidrissman/ha-minka-aire-rc400",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/avidrissman/ha-minka-aire-rc400/issues",
+  "version": "0.1.0"
+}

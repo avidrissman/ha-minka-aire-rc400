@@ -1,0 +1,60 @@
+sync_state:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: minka_aire_rc400
+    fan_speed:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 6
+          step: 1
+          mode: slider
+    direction:
+      required: false
+      selector:
+        select:
+          options:
+            - forward
+            - reverse
+    light_on:
+      required: false
+      selector:
+        boolean:
+    downlight_on:
+      required: false
+      selector:
+        boolean:
+    uplight_on:
+      required: false
+      selector:
+        boolean:
+
+hold_light:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: minka_aire_rc400
+    light:
+      required: false
+      default: downlight
+      selector:
+        select:
+          options:
+            - downlight
+            - uplight
+    duration_ms:
+      required: false
+      default: 1000
+      selector:
+        number:
+          min: 500
+          max: 5000
+          step: 100
+          unit_of_measurement: ms
+          mode: slider
