@@ -14,7 +14,6 @@ from .controller import MinkaAireFanController
 class MinkaAireEntity(RadioFrequencyTransmitterConsumerEntity):
     """Base entity for Minka Aire RC400 fan and light entities."""
 
-    _attr_assumed_state = True
     _attr_has_entity_name = True
 
     def __init__(self, controller: MinkaAireFanController) -> None:
