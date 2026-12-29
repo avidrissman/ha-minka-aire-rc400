@@ -225,6 +225,10 @@ def _install_ha_stubs() -> None:
     core.State = State
     core.callback = callback
 
+    # homeassistant.helpers.config_validation
+    cv = _make_pkg("homeassistant.helpers.config_validation")
+    cv.config_entry_only_config_schema = lambda domain: (lambda config: config)
+
     # homeassistant.helpers.typing
     typing_mod = _make_pkg("homeassistant.helpers.typing")
     typing_mod.ConfigType = dict[str, Any]
