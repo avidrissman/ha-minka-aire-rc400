@@ -200,7 +200,8 @@ class TestMinkaAireLights(unittest.IsolatedAsyncioTestCase):
         try:
             self.assertEqual(len(lights), 1)
             light = lights[0]
-            light._attr_is_on = False
+            # Brand-new light defaults to False (off), not None (unknown)
+            self.assertFalse(light.is_on)
 
             # Bottom Light tap toggles light ON
             bottom = RC400Frame(0b11011, True, RC400CommandCode.BOTTOM_LIGHT)

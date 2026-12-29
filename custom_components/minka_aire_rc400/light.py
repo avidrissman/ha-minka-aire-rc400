@@ -96,7 +96,7 @@ class MinkaAireLight(MinkaAireEntity, LightEntity, RestoreEntity):
         self._attr_supported_color_modes = {ColorMode.ONOFF}
         self._attr_translation_key = translation_key
         self._attr_unique_id = f"{controller.entry.entry_id}_{sync_key}"
-        self._attr_is_on: bool | None = None
+        self._attr_is_on: bool = False
 
     @override
     async def async_added_to_hass(self) -> None:
