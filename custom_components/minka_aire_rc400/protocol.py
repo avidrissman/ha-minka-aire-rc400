@@ -311,9 +311,8 @@ def decode_timings(timings: Sequence[int]) -> list[RC400Frame]:
 
         current.append(pulse)
 
-    if current:
-        if (frame := _decode_single_segment(current)) is not None:
-            frames.append(frame)
+    if current and (frame := _decode_single_segment(current)) is not None:
+        frames.append(frame)
 
     return frames
 

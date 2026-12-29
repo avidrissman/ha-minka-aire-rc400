@@ -824,7 +824,9 @@ class FakeHass:
         return unsub
 
     def emit_rf_signal(self, entity_id: str, timings: list[int]) -> list[Any]:
-        from homeassistant.components.radio_frequency import RadioFrequencyReceivedSignal
+        from homeassistant.components.radio_frequency import (
+            RadioFrequencyReceivedSignal,
+        )
 
         signal = RadioFrequencyReceivedSignal(timings=timings)
         return [cb(signal) for cb in list(self._rx_callbacks.get(entity_id, []))]

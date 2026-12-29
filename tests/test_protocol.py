@@ -107,7 +107,7 @@ class TestProtocolEncodingDecoding(unittest.TestCase):
         frame = RC400Frame(
             dip_code=0b01010, dimmer_mode=False, command=RC400CommandCode.SPEED_5
         )
-        drifted = [int(round(p * 1.12)) for p in frame.encode_pulses()]
+        drifted = [round(p * 1.12) for p in frame.encode_pulses()]
         capture = [-15_000, *drifted, -INTER_FRAME_GAP_US]
         self.assertEqual(decode_timings(capture), [frame])
 

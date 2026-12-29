@@ -6,8 +6,6 @@ import asyncio
 from collections import Counter
 from typing import Any, override
 
-import probatio
-
 from homeassistant.components.radio_frequency import (
     ModulationType,
     RadioFrequencyReceivedSignal,
@@ -24,6 +22,7 @@ from homeassistant.const import CONF_NAME, STATE_UNAVAILABLE
 from homeassistant.core import callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er, selector
+import probatio
 
 from .const import (
     CONF_DIMMER_MODE,

@@ -1,6 +1,7 @@
 {
   "domain": "minka_aire_rc400",
   "name": "Minka Aire RC400",
+  "categories": ["climate.fans_ventilation"],
   "codeowners": ["@avidrissman"],
   "config_flow": true,
   "dependencies": ["radio_frequency"],
