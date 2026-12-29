@@ -1,0 +1,150 @@
+# Building an ESPHome 303.875 MHz RF Bridge
+
+This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant's native `radio_frequency` platform, tuned to **303.875 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
+
+![ESP32 + CC1101 RF Bridge](board.jpg)
+
+> [!NOTE]
+> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side. If you already run (or later add) a 433.92 MHz bridge for other devices, you can run this 303.875 MHz bridge alongside it—integrations filter transmitters and receivers automatically by frequency.
+
+---
+
+## 1. Parts List
+
+- **ESP32 DevKit** (standard 30-pin `esp32dev` module)
+- **CC1101 SPI RF transceiver module with SMA antenna** — an **Ebyte E07-M1101D-SMA** or compatible 8-pin CC1101 clone
+  - *433 MHz boards work fine:* Most inexpensive CC1101 modules are silk-screened `433 MHz`, which refers to their passive matching network. The CC1101 chip itself tunes down to 300 MHz, and a 433 MHz board with its stock whip antenna works reliably at `303.875 MHz` at typical indoor range. Only hunt for a dedicated 315 MHz antenna/board if you need extra range through multiple walls.
+- **8× jumper wires**
+  - Female-to-female if wiring directly to the ESP32 header pins, **or**
+  - Female-to-male if pairing the ESP32 with an optional **30-pin screw-terminal breakout board** (recommended if you want sturdier connections without soldering).
+- **USB cable + 5 V USB power supply** (used for initial flashing and ongoing power)
+
+---
+
+## 2. Wiring
+
+> [!CAUTION]
+> **Power the CC1101 from `3V3` only.** Connecting `VCC` to `VIN` / `5V` will permanently destroy the CC1101 chip.
+
+On a standard 30-pin ESP32 DevKit (and matching 30-pin screw-terminal breakouts), all 8 pins sit conveniently along the right-hand rail. Check the silkscreen on your CC1101 module carefully, as 2×4 header pin layouts vary between Ebyte boards and clones.
+
+| CC1101 Pin | ESP32 Pin | GPIO | Function |
+|---|---|---|---|
+| `VCC` | `3V3` | — | **3.3 V power only** |
+| `GND` | `GND` | — | Ground |
+| `SCK` / `CLK` | `D18` | `GPIO18` | SPI Clock |
+| `MISO` / `SO` | `D19` | `GPIO19` | SPI MISO |
+| `MOSI` / `SI` | `D23` | `GPIO23` | SPI MOSI |
+| `CSN` / `CS` | `D5` | `GPIO5` | SPI Chip Select |
+| `GDO0` | `D4` | `GPIO4` | TX data (`remote_transmitter`) |
+| `GDO2` | `D21` | `GPIO21` | RX data (`remote_receiver`) |
+
+Screw the SMA antenna onto the CC1101 module **before** powering on the ESP32.
+
+---
+
+## 3. ESPHome Configuration
+
+1. Open **ESPHome Device Builder** in Home Assistant and create a new device (e.g., `rf-proxy-303`, ESP32).
+2. Edit its YAML and merge in the configuration below, keeping the auto-generated `api.encryption.key` and `wifi.ap.password` created by the wizard:
+
+```yaml
+esphome:
+  name: rf-proxy-303
+  friendly_name: RF Proxy 303 MHz
+
+esp32:
+  variant: esp32
+
+logger:
+
+api:
+  encryption:
+    key: "YOUR_GENERATED_API_ENCRYPTION_KEY"
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: RF Proxy Fallback Hotspot
+    password: "YOUR_GENERATED_FALLBACK_PASSWORD"
+
+captive_portal:
+
+spi:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+
+cc1101:
+  id: rf_transceiver
+  cs_pin: GPIO5
+  frequency: 303.875MHz
+  modulation_type: ASK/OOK
+  output_power: 10
+
+remote_transmitter:
+  id: rf_tx
+  pin: GPIO4
+  carrier_duty_percent: 100%
+  on_transmit:
+    - cc1101.begin_tx: rf_transceiver
+  on_complete:
+    - cc1101.begin_rx: rf_transceiver
+
+remote_receiver:
+  id: rf_rx
+  pin: GPIO21
+  filter: 50us
+  idle: 10ms
+
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: "RF Transmitter"
+    remote_transmitter_id: rf_tx
+    frequency: 303.875MHz
+  - platform: ir_rf_proxy
+    name: "RF Receiver"
+    remote_receiver_id: rf_rx
+    frequency: 303.875MHz
+```
+
+> [!TIP]
+> Notice `radio_frequency` has **two** separate `ir_rf_proxy` entries—one for `remote_transmitter_id` and one for `remote_receiver_id`. ESPHome's `ir_rf_proxy` schema requires each entry to specify exactly one of the two.
+
+---
+
+## 4. Flash & Verify the CC1101
+
+1. Connect the ESP32 to your computer (or Home Assistant host) over USB and click **Install** in ESPHome Device Builder. Subsequent updates can be done wirelessly over **OTA**.
+2. Once booted, open **Logs** in ESPHome Device Builder and confirm the CC1101 initialized cleanly over SPI. You should see output similar to:
+   - `Chip ID: 0x0014`
+   - `Frequency: 303875008 Hz`
+   - `Modulation: ASK/OOK`
+   - `Output Power: ~9.6–10 dBm`
+3. If SPI initialization fails or `Chip ID` reads `0x0000` / `0xFFFF`, unplug USB and double-check `3V3`, `GND`, `SCK` (`GPIO18`), `MISO` (`GPIO19`), `MOSI` (`GPIO23`), and `CSN` (`GPIO5`)—swapped `MISO`/`MOSI` or a loose jumper on the 2×4 CC1101 header is the most common culprit.
+
+---
+
+## 5. Pair with Home Assistant
+
+1. In Home Assistant, go to **Settings → Devices & services**.
+2. Your new **RF Proxy 303 MHz** device should appear as a discovered ESPHome device—click **Add**.
+   - If it doesn't auto-discover right away, click **Add integration → ESPHome** and enter `rf-proxy-303.local` (or its IP address).
+3. Open the **RF Proxy 303 MHz** device page and confirm both native RF entities are present:
+   - `radio_frequency.rf_proxy_303_mhz_rf_transmitter`
+   - `radio_frequency.rf_proxy_303_mhz_rf_receiver`
+
+---
+
+## 6. Optional: Quick RX Sanity Check
+
+If you want to verify your bridge is hearing your Minka Aire RC400 remote before installing the integration:
+
+1. Temporarily add `dump: raw` under `remote_receiver:` in your ESPHome YAML and flash over OTA.
+2. Open the device's **Logs** viewer and press any button on your RC400 remote.
+3. You should see repeated 25-value `Received Raw:` lines composed of pulses around `±333 µs` and `±667 µs` (see [PROTOCOL.md](PROTOCOL.md) for the exact bit layout).
+4. Remove `dump: raw` and re-flash over OTA when finished so normal operation doesn't spam logs.
