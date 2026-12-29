@@ -5,7 +5,7 @@ This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Ho
 ![ESP32 + CC1101 RF Bridge](board.jpg)
 
 > [!NOTE]
-> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side. If you already run (or later add) a 433.92 MHz bridge for other devices, you can run this 303.875 MHz bridge alongside it—integrations filter transmitters and receivers automatically by frequency.
+> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side—both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.875 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
 
 ---
 
@@ -13,7 +13,7 @@ This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Ho
 
 - **ESP32 DevKit** (standard 30-pin `esp32dev` module)
 - **CC1101 SPI RF transceiver module with SMA antenna** — an **Ebyte E07-M1101D-SMA** or compatible 8-pin CC1101 clone
-  - *433 MHz boards work fine:* Most inexpensive CC1101 modules are silk-screened `433 MHz`, which refers to their passive matching network. The CC1101 chip itself tunes down to 300 MHz, and a 433 MHz board with its stock whip antenna works reliably at `303.875 MHz` at typical indoor range. Only hunt for a dedicated 315 MHz antenna/board if you need extra range through multiple walls.
+  - *About 433 MHz boards and range:* Off-the-shelf CC1101 modules are almost exclusively built with a `433 MHz` passive matching network (315 MHz-matched CC1101 boards are effectively unavailable). The CC1101 chip itself tunes down to 300 MHz, so a 433 MHz module works at `303.875 MHz`, but range through walls can be limited with the stock 433 MHz whip antenna. For the best reliability, plan on **one RF bridge per room** (or swapping in a dedicated **315 MHz SMA antenna** if you need extra reach).
 - **8× jumper wires**
   - Female-to-female if wiring directly to the ESP32 header pins, **or**
   - Female-to-male if pairing the ESP32 with an optional **30-pin screw-terminal breakout board** (recommended if you want sturdier connections without soldering).
