@@ -13,6 +13,13 @@ Reverse-engineered and hardware-verified against two physical Minka Aire ceiling
 | **Frame Length** | `12 bits` (`25` raw pulses) | `12.333 ms` nominal (`1T + 12 × 3T = 37T`). |
 | **Inter-Frame Gap** | `~11 ms` | Silence (LOW) between repeated frames. |
 
+> [!IMPORTANT]
+> The frequency `303.825 MHz` is **not** a typo for `303.875 MHz`. Although the Champ Ray (`2AHC3CR400T`) FCC filing lists `303.875 MHz` on its cover page (and the Rhine `CHQ7084T` filing simply lists `303 MHz`), the Rohde & Schwarz analyzer measurements inside both reports tell a different story:
+> - `2AHC3CR400T` measured a fundamental peak at **`303.808 MHz`** with a `51 kHz` 20 dB bandwidth (`303.782–303.833 MHz`, putting `303.875 MHz` outside its own passband).
+> - `CHQ7084T` measured a fundamental peak at **`303.820 MHz`** with a `132 kHz` 20 dB bandwidth (`303.762–303.894 MHz`, midpoint `303.828 MHz`).
+>
+> `303.825 MHz` (a standard SAW resonator frequency) sits squarely inside both measured passbands and proved noticeably more reliable in testing than `303.875 MHz`.
+
 ## 2. Pulse-Width Encoding
 
 Every frame starts with a leading HIGH mark of `1T`, followed by 12 bits transmitted MSB-first. Each bit is a `(LOW, HIGH)` pair of total duration `3T`:
