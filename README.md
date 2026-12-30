@@ -14,7 +14,7 @@ A Home Assistant custom integration for **Minka Aire** ceiling fans controlled b
   - **Dual lights:** Exposes separate **Downlight** (`0x01`) and **Uplight** (`0x09`) entities tracked independently.
   - **No light:** Exposes only the fan entity.
 - **Automatic remote DIP detection:** During setup, press any button on your physical RC400 remote to auto-detect both its 5-bit DIP switch address and its `Dimmer / On-Off` switch position (or enter them manually).
-- **Passive physical remote sync:** When paired with an RF receiver entity, Home Assistant listens for your physical RC400 remote presses and keeps fan speed, direction, and light state in sync—including distinguishing short light taps (toggle) from long dim holds.
+- **Passive physical remote sync:** When paired with an RF receiver entity, Home Assistant listens for your physical RC400 remote presses and keeps fan speed, direction, and light state in sync, including distinguishing short light taps (toggle) from long dim holds.
 - **Assumed-state helpers:**
   - `minka_aire_rc400.sync_state`: Correct HA's tracked fan speed, direction, or light state without transmitting any RF signal.
   - `minka_aire_rc400.hold_light`: Send a sustained light-button hold burst to ramp brightness on dimmer-enabled fans.
@@ -52,7 +52,7 @@ Repeat **Add integration** for each Minka Aire RC400 fan in your home. You can c
 
 ### `minka_aire_rc400.sync_state`
 
-Minka Aire fans are 1-way RF devices—they do not report state back to Home Assistant. While pairing an RF receiver keeps HA in sync with physical remote presses, a missed packet or wall-switch power cycle can occasionally invert a toggle state (light on/off or fan direction).
+Minka Aire fans are 1-way RF devices: they do not report state back to Home Assistant. While pairing an RF receiver keeps HA in sync with physical remote presses, a missed packet or wall-switch power cycle can occasionally invert a toggle state (light on/off or fan direction).
 
 Call `minka_aire_rc400.sync_state` targeting your fan device to update Home Assistant's tracked `fan_speed`, `direction`, `light_on`, `downlight_on`, or `uplight_on` **without** transmitting any RF signal.
 
@@ -62,8 +62,8 @@ Sends a sustained light-button hold (`750`–`5000 ms`) with Bit 6 (`dimmer_mode
 
 ## Technical Documentation
 
-- **[RC400 RF Protocol Specification](docs/PROTOCOL.md)** — Reverse-engineered 12-bit pulse-width protocol, complete command table, and timing verification.
-- **[ESPHome 303.825 MHz RF Bridge Guide](docs/RF_BRIDGE.md)** — Parts list, GPIO wiring, and ESPHome `ir_rf_proxy` YAML.
+- **[RC400 RF Protocol Specification](docs/PROTOCOL.md)**: Reverse-engineered 12-bit pulse-width protocol, complete command table, and timing verification.
+- **[ESPHome 303.825 MHz RF Bridge Guide](docs/RF_BRIDGE.md)**: Parts list, GPIO wiring, and ESPHome `ir_rf_proxy` YAML.
 
 ## License
 
