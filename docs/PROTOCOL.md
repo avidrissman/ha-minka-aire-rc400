@@ -6,7 +6,7 @@ Reverse-engineered and hardware-verified against two physical Minka Aire ceiling
 
 | Parameter | Value | Notes |
 |---|---|---|
-| **Carrier Frequency** | `303.825 MHz` | Nominal SAW resonator frequency; FCC filings measure `303.82 MHz` ([CHQ7084T](https://fccid.io/CHQ7084T), Rhine Electronics) and `303.808 MHz` ([2AHC3CR400T](https://fccid.io/2AHC3CR400T), Champ Ray). Fixed carrier; the remote's "frequency" DIP switches set the digital address bits, not the RF carrier. |
+| **Carrier Frequency** | `303.825 MHz` | Nominal SAW resonator frequency; FCC filings measure `303.82 MHz` ([CHQ7084T](https://fccid.io/CHQ7084T), Rhine Electronics) and `303.808 MHz` ([2AHC3CR400T](https://fccid.io/2AHC3CR400T), Champ Ray). Fixed carrier; the remote’s “frequency” DIP switches set the digital address bits, not the RF carrier. |
 | **Modulation** | `ASK / OOK` | On-Off Keying (100% carrier duty cycle on TX). |
 | **Base Unit (`1T`)** | `333 µs` | Measured `~325 µs`–`345 µs` across two remotes; drifts up to `~367 µs` during a 4.5 s hold. Receivers tolerate ±15%+. |
 | **Long Unit (`2T`)** | `667 µs` | `2 × 1T` |
@@ -102,7 +102,7 @@ When a user taps any button on the RC400 remote, it transmits:
   - Below `~25` frames (`~580 ms`): toggles the light on/off.
   - Around `26` frames (`~606 ms`): borderline; either toggles or ramps depending on exact timing/unit.
   - `27+` frames (`~630 ms+`): enters brightness ramping instead of toggling.
-  - *Note:* This threshold is empirically measured on two units and is **not guaranteed** to be identical across all Minka Aire receivers; small variations in each receiver's internal RC oscillator or analog timing circuitry can shift the boundary by a few frames. Leave generous safety margins on both sides (e.g., `≤ 16` frames for reliable taps, `≥ 32` frames / `≥ 750 ms` for reliable dimming).
+  - *Note:* This threshold is empirically measured on two units and is **not guaranteed** to be identical across all Minka Aire receivers; small variations in each receiver’s internal RC oscillator or analog timing circuitry can shift the boundary by a few frames. Leave generous safety margins on both sides (e.g., `≤ 16` frames for reliable taps, `≥ 32` frames / `≥ 750 ms` for reliable dimming).
 - When the `Dimmer / On-Off` DIP switch is set to `On/Off`, the remote still streams the exact same repeated frames while held, but with **Bit 6 = `0`**, instructing the fan receiver to ignore dimming.
 
 ### Worked Example

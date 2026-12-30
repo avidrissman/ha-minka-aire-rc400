@@ -1,11 +1,11 @@
 # Building an ESPHome 303.825 MHz RF Bridge
 
-This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant's native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
+This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant’s native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
 
 ![ESP32 + CC1101 RF Bridge](board.jpg)
 
 > [!NOTE]
-> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side, both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.825 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
+> Home Assistant’s `radio_frequency` platform supports multiple RF bridges side-by-side, both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.825 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
 
 ---
 
@@ -113,7 +113,7 @@ radio_frequency:
 ```
 
 > [!TIP]
-> Notice `radio_frequency` has **two** separate `ir_rf_proxy` entries: one for `remote_transmitter_id` and one for `remote_receiver_id`. ESPHome's `ir_rf_proxy` schema requires each entry to specify exactly one of the two.
+> Notice `radio_frequency` has **two** separate `ir_rf_proxy` entries: one for `remote_transmitter_id` and one for `remote_receiver_id`. ESPHome’s `ir_rf_proxy` schema requires each entry to specify exactly one of the two.
 
 ---
 
@@ -133,7 +133,7 @@ radio_frequency:
 
 1. In Home Assistant, go to **Settings → Devices & services**.
 2. Your new **RF Proxy 303 MHz** device should appear as a discovered ESPHome device; click **Add**.
-   - If it doesn't auto-discover right away, click **Add integration → ESPHome** and enter `rf-proxy-303.local` (or its IP address).
+   - If it doesn’t auto-discover right away, click **Add integration → ESPHome** and enter `rf-proxy-303.local` (or its IP address).
 3. Open the **RF Proxy 303 MHz** device page and confirm both native RF entities are present:
    - `radio_frequency.rf_proxy_303_mhz_rf_transmitter`
    - `radio_frequency.rf_proxy_303_mhz_rf_receiver`
@@ -144,10 +144,10 @@ radio_frequency:
 
 Because 433 MHz-matched CC1101 modules give up some RF efficiency at 303.825 MHz, antenna orientation can make a dramatic difference (easily 6–15 dB):
 
-- **Don't point the tip at the fan:** A whip antenna radiates strongest **perpendicular to the shaft** (a donut-shaped pattern around the rod) and has a deep **null straight off the tip**. Aim the broad side of the whip toward the fan(s).
-- **Try horizontal orientation first:** Ceiling fan receivers typically have their wire antenna tucked **horizontally** inside the ceiling canopy. Laying the proxy's whip **horizontally** (parallel to the ceiling, with its broad side facing the far fan) better matches that polarization than standing it straight up vertically. If a fan is still marginal, rotate the horizontal whip 90° to align with the canopy wire's direction.
+- **Don’t point the tip at the fan:** A whip antenna radiates strongest **perpendicular to the shaft** (a donut-shaped pattern around the rod) and has a deep **null straight off the tip**. Aim the broad side of the whip toward the fan(s).
+- **Try horizontal orientation first:** Ceiling fan receivers typically have their wire antenna tucked **horizontally** inside the ceiling canopy. Laying the proxy’s whip **horizontally** (parallel to the ceiling, with its broad side facing the far fan) better matches that polarization than standing it straight up vertically. If a fan is still marginal, rotate the horizontal whip 90° to align with the canopy wire’s direction.
 - **Keep clear of computers and metal enclosures:** Placing the whip within ~25 cm (one quarter-wavelength) of a metal computer chassis, monitor, metal desk, or USB-C/Thunderbolt hub can severely detune the antenna on TX and raise the ASK/OOK noise floor on RX. Mount the bridge in a plastic project box at least a foot or two away from desk electronics.
-- **If you need more reach through walls:** Cheap "315 MHz" rubber ducky antennas are frequently relabeled 433 MHz coils. A plain quarter-wave wire cut to **~23.5 cm (9.25 in)** on an SMA connector is tuned directly to 303.825 MHz, or you can simply run a second inexpensive bridge in the other room.
+- **If you need more reach through walls:** Cheap “315 MHz” rubber ducky antennas are frequently relabeled 433 MHz coils. A plain quarter-wave wire cut to **~23.5 cm (9.25 in)** on an SMA connector is tuned directly to 303.825 MHz, or you can simply run a second inexpensive bridge in the other room.
 
 ---
 
@@ -156,6 +156,6 @@ Because 433 MHz-matched CC1101 modules give up some RF efficiency at 303.825 MHz
 If you want to verify your bridge is hearing your Minka Aire RC400 remote before installing the integration:
 
 1. Temporarily add `dump: raw` under `remote_receiver:` in your ESPHome YAML and flash over OTA.
-2. Open the device's **Logs** viewer and press any button on your RC400 remote.
+2. Open the device’s **Logs** viewer and press any button on your RC400 remote.
 3. You should see repeated 25-value `Received Raw:` lines composed of pulses around `±333 µs` and `±667 µs` (see [PROTOCOL.md](PROTOCOL.md) for the exact bit layout).
-4. Remove `dump: raw` and re-flash over OTA when finished so normal operation doesn't spam logs.
+4. Remove `dump: raw` and re-flash over OTA when finished so normal operation doesn’t spam logs.

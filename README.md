@@ -3,7 +3,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml/badge.svg)](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml)
 
-A Home Assistant custom integration for **Minka Aire** ceiling fans controlled by the **RC400** 303.825 MHz RF remote, built on Home Assistant's native **`radio_frequency`** proxy platform (no Bond Bridge or hardcoded ESPHome YAML scripts required).
+A Home Assistant custom integration for **Minka Aire** ceiling fans controlled by the **RC400** 303.825 MHz RF remote, built on Home Assistant’s native **`radio_frequency`** proxy platform (no Bond Bridge or hardcoded ESPHome YAML scripts required).
 
 ## Features
 
@@ -16,7 +16,7 @@ A Home Assistant custom integration for **Minka Aire** ceiling fans controlled b
 - **Automatic remote DIP detection:** During setup, press any button on your physical RC400 remote to auto-detect both its 5-bit DIP switch address and its `Dimmer / On-Off` switch position (or enter them manually).
 - **Passive physical remote sync:** When paired with an RF receiver entity, Home Assistant listens for your physical RC400 remote presses and keeps fan speed, direction, and light state in sync, including distinguishing short light taps (toggle) from long dim holds.
 - **Assumed-state helpers:**
-  - `minka_aire_rc400.sync_state`: Correct HA's tracked fan speed, direction, or light state without transmitting any RF signal.
+  - `minka_aire_rc400.sync_state`: Correct HA’s tracked fan speed, direction, or light state without transmitting any RF signal.
   - `minka_aire_rc400.hold_light`: Send a sustained light-button hold burst to ramp brightness on dimmer-enabled fans.
 
 ## Prerequisites
@@ -41,12 +41,12 @@ Copy `custom_components/minka_aire_rc400` into your Home Assistant `config/custo
 
 1. Go to **Settings → Devices & services → Add integration**.
 2. Search for **Minka Aire RC400**.
-3. Enter a name for your fan, select your **303.825 MHz RF transmitter** (and optionally your **RF receiver** for remote auto-detection and state sync), and choose your fan's **light configuration** (`Single light`, `Dual lights`, or `No light`).
+3. Enter a name for your fan, select your **303.825 MHz RF transmitter** (and optionally your **RF receiver** for remote auto-detection and state sync), and choose your fan’s **light configuration** (`Single light`, `Dual lights`, or `No light`).
 4. Either:
    - Choose **Detect automatically from remote** and press any button on your physical RC400 remote, **or**
-   - Choose **Enter DIP switches manually** and enter the 5-bit pairing DIP code from inside your remote's battery compartment (read left to right, `1` = up/on, `0` = down/off, e.g. `11011`) along with the `Dimmer / On-Off` switch state.
+   - Choose **Enter DIP switches manually** and enter the 5-bit pairing DIP code from inside your remote’s battery compartment (read left to right, `1` = up/on, `0` = down/off, e.g. `11011`) along with the `Dimmer / On-Off` switch state.
 
-Repeat **Add integration** for each Minka Aire RC400 fan in your home. You can change any fan's RF bridge, DIP code, dimmer mode, or light configuration later via **Reconfigure** on the integration entry.
+Repeat **Add integration** for each Minka Aire RC400 fan in your home. You can change any fan’s RF bridge, DIP code, dimmer mode, or light configuration later via **Reconfigure** on the integration entry.
 
 ## Actions (Services)
 
@@ -54,7 +54,7 @@ Repeat **Add integration** for each Minka Aire RC400 fan in your home. You can c
 
 Minka Aire fans are 1-way RF devices: they do not report state back to Home Assistant. While pairing an RF receiver keeps HA in sync with physical remote presses, a missed packet or wall-switch power cycle can occasionally invert a toggle state (light on/off or fan direction).
 
-Call `minka_aire_rc400.sync_state` targeting your fan device to update Home Assistant's tracked `fan_speed`, `direction`, `light_on`, `downlight_on`, or `uplight_on` **without** transmitting any RF signal.
+Call `minka_aire_rc400.sync_state` targeting your fan device to update Home Assistant’s tracked `fan_speed`, `direction`, `light_on`, `downlight_on`, or `uplight_on` **without** transmitting any RF signal.
 
 ### `minka_aire_rc400.hold_light`
 
