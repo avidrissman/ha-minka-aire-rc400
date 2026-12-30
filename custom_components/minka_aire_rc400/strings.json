@@ -2,7 +2,7 @@
   "config": {
     "abort": {
       "already_configured": "A Minka Aire RC400 fan with this DIP code is already configured on this transmitter.",
-      "no_compatible_transmitters": "No RF transmitter supporting {frequency} ({modulation}) was found. Make sure your 303.875 MHz RF bridge is set up in Home Assistant.",
+      "no_compatible_transmitters": "No RF transmitter supporting {frequency} ({modulation}) was found. Make sure your 303.825 MHz RF bridge is set up in Home Assistant.",
       "no_transmitters": "No Radio Frequency transmitters are configured in Home Assistant. Set up an ESPHome RF proxy first.",
       "reconfigure_successful": "Reconfiguration was successful."
     },
@@ -26,7 +26,7 @@
         "title": "Remote detected"
       },
       "detect_timeout": {
-        "description": "No Minka Aire RC400 signal was received within 30 seconds. Make sure your remote has working batteries and is within range of your 303.875 MHz RF receiver.",
+        "description": "No Minka Aire RC400 signal was received within 30 seconds. Make sure your remote has working batteries and is within range of your 303.825 MHz RF receiver.",
         "menu_options": {
           "detect_remote": "Try detecting again",
           "manual_dip": "Enter DIP switches manually"
@@ -65,8 +65,8 @@
           "dimmer_mode": "Enable if the Dimmer / On-Off switch on the remote is set to Dimmer; disable if set to On/Off.",
           "dip_code": "The 5 pairing DIP switches read left to right (1 = up/on, 0 = down/off), e.g. 11011.",
           "light_mode": "For single-light fans, both Top and Bottom light buttons on the physical remote toggle the same light. For dual-light fans, Downlight and Uplight are tracked independently.",
-          "receiver": "Optional 303.875 MHz RF receiver used to keep Home Assistant state in sync when you use the physical RC400 remote.",
-          "transmitter": "The 303.875 MHz RF transmitter entity used to send commands to this fan."
+          "receiver": "Optional 303.825 MHz RF receiver used to keep Home Assistant state in sync when you use the physical RC400 remote.",
+          "transmitter": "The 303.825 MHz RF transmitter entity used to send commands to this fan."
         },
         "description": "Update the RF bridge, DIP switch settings, or light configuration for this fan.",
         "title": "Reconfigure Minka Aire RC400 fan"
@@ -81,10 +81,10 @@
         "data_description": {
           "light_mode": "Choose whether this fan has one light (both remote light buttons toggle it), separate downlight and uplight, or no light.",
           "name": "Friendly name for this ceiling fan (for example, Bedroom Fan).",
-          "receiver": "Optional 303.875 MHz RF receiver to auto-detect your remote's DIP code and keep state in sync when the physical remote is used.",
-          "transmitter": "The 303.875 MHz RF transmitter entity used to send commands to this fan."
+          "receiver": "Optional 303.825 MHz RF receiver to auto-detect your remote's DIP code and keep state in sync when the physical remote is used.",
+          "transmitter": "The 303.825 MHz RF transmitter entity used to send commands to this fan."
         },
-        "description": "Select the 303.875 MHz RF bridge and light configuration for your Minka Aire RC400 ceiling fan.",
+        "description": "Select the 303.825 MHz RF bridge and light configuration for your Minka Aire RC400 ceiling fan.",
         "title": "Add Minka Aire RC400 fan"
       }
     }

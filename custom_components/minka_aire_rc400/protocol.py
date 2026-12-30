@@ -1,6 +1,6 @@
 """RF protocol encoder, decoder, and burst tracker for Minka Aire RC400 remotes.
 
-Implements the reverse-engineered, hardware-verified 303.875 MHz ASK/OOK
+Implements the reverse-engineered, hardware-verified 303.825 MHz ASK/OOK
 12-bit pulse-width protocol documented in docs/PROTOCOL.md.
 """
 

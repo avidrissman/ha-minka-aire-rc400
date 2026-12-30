@@ -762,7 +762,7 @@ class FakeHass:
 
         return unsub
 
-    def add_transmitter(self, entity_id: str, freq_range: tuple[int, int] = (303_875_000, 303_875_000), device_id: str = "dev_rf") -> None:
+    def add_transmitter(self, entity_id: str, freq_range: tuple[int, int] = (303_825_000, 303_825_000), device_id: str = "dev_rf") -> None:
         import homeassistant.helpers.entity_registry as er
 
         self._transmitters.append((entity_id, freq_range))
@@ -777,7 +777,7 @@ class FakeHass:
         )
         self.set_state(entity_id, "unknown", {"device_class": "transmitter"})
 
-    def add_receiver(self, entity_id: str, freq_range: tuple[int, int] = (303_875_000, 303_875_000), device_id: str = "dev_rf", state: str = "unknown") -> None:
+    def add_receiver(self, entity_id: str, freq_range: tuple[int, int] = (303_825_000, 303_825_000), device_id: str = "dev_rf", state: str = "unknown") -> None:
         import homeassistant.helpers.entity_registry as er
 
         self._receivers.append((entity_id, freq_range))

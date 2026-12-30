@@ -1,12 +1,12 @@
 # Minka Aire RC400 RF Protocol Specification
 
-Reverse-engineered and hardware-verified against two physical Minka Aire ceiling fans using RC400 remotes and an ESPHome CC1101 RF transceiver (`303.875 MHz`).
+Reverse-engineered and hardware-verified against two physical Minka Aire ceiling fans using RC400 remotes (`CHQ7084T` and `2AHC3CR400T`) and an ESPHome CC1101 RF transceiver (`303.825 MHz`).
 
 ## 1. RF Physical Layer
 
 | Parameter | Value | Notes |
 |---|---|---|
-| **Carrier Frequency** | `303.875 MHz` | Fixed carrier; the remote's "frequency" DIP switches set the digital address bits, not the RF carrier. |
+| **Carrier Frequency** | `303.825 MHz` | Nominal SAW resonator frequency; FCC filings measure `303.82 MHz` ([CHQ7084T](https://fccid.io/CHQ7084T), Rhine Electronics) and `303.808 MHz` ([2AHC3CR400T](https://fccid.io/2AHC3CR400T), Champ Ray). Fixed carrier; the remote's "frequency" DIP switches set the digital address bits, not the RF carrier. |
 | **Modulation** | `ASK / OOK` | On-Off Keying (100% carrier duty cycle on TX). |
 | **Base Unit (`1T`)** | `333 µs` | Measured `~325 µs`–`345 µs` across two remotes; drifts up to `~367 µs` during a 4.5 s hold. Receivers tolerate ±15%+. |
 | **Long Unit (`2T`)** | `667 µs` | `2 × 1T` |

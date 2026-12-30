@@ -1,11 +1,11 @@
-# Building an ESPHome 303.875 MHz RF Bridge
+# Building an ESPHome 303.825 MHz RF Bridge
 
-This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant's native `radio_frequency` platform, tuned to **303.875 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
+This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant's native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
 
 ![ESP32 + CC1101 RF Bridge](board.jpg)
 
 > [!NOTE]
-> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side—both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.875 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
+> Home Assistant's `radio_frequency` platform supports multiple RF bridges side-by-side—both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.825 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
 
 ---
 
@@ -13,7 +13,7 @@ This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Ho
 
 - **ESP32 DevKit** (standard 30-pin `esp32dev` module)
 - **CC1101 SPI RF transceiver module with SMA antenna** — an **Ebyte E07-M1101D-SMA** or compatible 8-pin CC1101 clone
-  - *About 433 MHz boards and range:* Off-the-shelf CC1101 modules are almost exclusively built with a `433 MHz` passive matching network (315 MHz-matched CC1101 boards are effectively unavailable). The CC1101 chip itself tunes down to 300 MHz, so a 433 MHz module works at `303.875 MHz`, but range through walls can be limited with the stock 433 MHz whip antenna. For the best reliability, plan on **one RF bridge per room** (or swapping in a dedicated **315 MHz SMA antenna** if you need extra reach).
+  - *About 433 MHz boards and range:* Off-the-shelf CC1101 modules are almost exclusively built with a `433 MHz` passive matching network (315 MHz-matched CC1101 boards are effectively unavailable). The CC1101 chip itself tunes down to 300 MHz, so a 433 MHz module works at `303.825 MHz`, but range through walls can be limited with the stock 433 MHz whip antenna. For the best reliability, plan on **one RF bridge per room** (or swapping in a dedicated **315 MHz SMA antenna** if you need extra reach).
 - **8× jumper wires**
   - Female-to-female if wiring directly to the ESP32 header pins, **or**
   - Female-to-male if pairing the ESP32 with an optional **30-pin screw-terminal breakout board** (recommended if you want sturdier connections without soldering).
@@ -82,7 +82,7 @@ spi:
 cc1101:
   id: rf_transceiver
   cs_pin: GPIO5
-  frequency: 303.875MHz
+  frequency: 303.825MHz
   modulation_type: ASK/OOK
   output_power: 11
 
@@ -105,11 +105,11 @@ radio_frequency:
   - platform: ir_rf_proxy
     name: "RF Transmitter"
     remote_transmitter_id: rf_tx
-    frequency: 303.875MHz
+    frequency: 303.825MHz
   - platform: ir_rf_proxy
     name: "RF Receiver"
     remote_receiver_id: rf_rx
-    frequency: 303.875MHz
+    frequency: 303.825MHz
 ```
 
 > [!TIP]
@@ -122,7 +122,7 @@ radio_frequency:
 1. Connect the ESP32 to your computer (or Home Assistant host) over USB and click **Install** in ESPHome Device Builder. Subsequent updates can be done wirelessly over **OTA**.
 2. Once booted, open **Logs** in ESPHome Device Builder and confirm the CC1101 initialized cleanly over SPI. You should see output similar to:
    - `Chip ID: 0x0014`
-   - `Frequency: 303875008 Hz`
+   - `Frequency: 303825008 Hz`
    - `Modulation: ASK/OOK`
    - `Output Power: 10.6 dBm`
 3. If SPI initialization fails or `Chip ID` reads `0x0000` / `0xFFFF`, unplug USB and double-check `3V3`, `GND`, `SCK` (`GPIO18`), `MISO` (`GPIO19`), `MOSI` (`GPIO23`), and `CSN` (`GPIO5`)—swapped `MISO`/`MOSI` or a loose jumper on the 2×4 CC1101 header is the most common culprit.
@@ -142,11 +142,12 @@ radio_frequency:
 
 ## 6. Placement & Antenna Orientation
 
-Because 433 MHz-matched CC1101 modules give up some RF efficiency at 303.875 MHz, antenna orientation can make a dramatic difference (easily 6–15 dB):
+Because 433 MHz-matched CC1101 modules give up some RF efficiency at 303.825 MHz, antenna orientation can make a dramatic difference (easily 6–15 dB):
 
 - **Don't point the tip at the fan:** A whip antenna radiates strongest **perpendicular to the shaft** (a donut-shaped pattern around the rod) and has a deep **null straight off the tip**. Aim the broad side of the whip toward the fan(s).
 - **Try horizontal orientation first:** Ceiling fan receivers typically have their wire antenna tucked **horizontally** inside the ceiling canopy. Laying the proxy's whip **horizontally** (parallel to the ceiling, with its broad side facing the far fan) better matches that polarization than standing it straight up vertically. If a fan is still marginal, rotate the horizontal whip 90° to align with the canopy wire's direction.
-- **If you need more reach through walls:** Cheap "315 MHz" rubber ducky antennas are frequently relabeled 433 MHz coils. A plain quarter-wave wire cut to **~23.5 cm (9.25 in)** on an SMA connector is tuned directly to 303.875 MHz—or you can simply run a second inexpensive bridge in the other room.
+- **Keep clear of computers and metal enclosures:** Placing the whip within ~25 cm (one quarter-wavelength) of a metal computer chassis, monitor, metal desk, or USB-C/Thunderbolt hub can severely detune the antenna on TX and raise the ASK/OOK noise floor on RX. Mount the bridge in a plastic project box at least a foot or two away from desk electronics.
+- **If you need more reach through walls:** Cheap "315 MHz" rubber ducky antennas are frequently relabeled 433 MHz coils. A plain quarter-wave wire cut to **~23.5 cm (9.25 in)** on an SMA connector is tuned directly to 303.825 MHz—or you can simply run a second inexpensive bridge in the other room.
 
 ---
 

@@ -72,7 +72,7 @@ class MinkaAireRC400ConfigFlow(ConfigFlow, domain=DOMAIN):
     def _get_compatible_rf_entities(
         self,
     ) -> tuple[list[str], list[str]] | ConfigFlowResult:
-        """Return (transmitters, receivers) supporting 303.875 MHz OOK, or abort."""
+        """Return (transmitters, receivers) supporting 303.825 MHz OOK, or abort."""
         try:
             transmitters = async_get_transmitters(
                 self.hass, FREQUENCY_HZ, ModulationType.OOK

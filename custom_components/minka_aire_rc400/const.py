@@ -48,7 +48,7 @@ ATTR_DURATION_MS: Final = "duration_ms"
 ATTR_LIGHT: Final = "light"
 
 # RF protocol physical parameters (verified against hardware; see docs/PROTOCOL.md)
-FREQUENCY_HZ: Final = 303_875_000
+FREQUENCY_HZ: Final = 303_825_000
 BASE_UNIT_US: Final = 333
 LONG_UNIT_US: Final = 667
 INTER_FRAME_GAP_US: Final = 11_000
