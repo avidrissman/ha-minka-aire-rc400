@@ -85,13 +85,18 @@ When a user taps any button on the RC400 remote, it transmits:
 2. **Release burst:** Immediately followed by `1`–`4` frames of `(DIP, Dimmer, 0x00)` (preserving the same `DIP` and `Dimmer` bits), also separated by `~11 ms` gaps.
 
 **Hardware-verified TX recipe (confirmed working on two separate Minka Aire fans):**
-- `8` repetitions of the command frame (`11 ms` inter-frame gap)
-- Followed by `2` repetitions of the `0x00` release frame (`11 ms` inter-frame gap)
+- `16` repetitions of the command frame (`11 ms` inter-frame gap, `~373 ms`) — gives weak-signal links plenty of frames to lock on while staying well below the `~600 ms` hold-to-dim transition zone
+- Followed by `4` repetitions of the `0x00` release frame (`11 ms` inter-frame gap, `~93 ms`)
 
-*(Note: Sending the release frames after a light toggle is important when Bit 6 = `1` so the receiver unambiguously sees a short tap rather than a hold-to-dim.)*
+*(Note: Sending the release frames after a light toggle is important when Bit 6 = `1` so the receiver unambiguously sees a short tap rather than a hold-to-dim. Shorter bursts such as `8` command + `2` release frames also work at strong signal, but `16` + `4` improves weak-SNR reliability.)*
 
 ### Hold-to-Dim Behavior
 - When holding a light button (`0x01` or `0x09`), the remote repeats the exact same command frame continuously for the duration of the hold (~43 frames/second at `~23.3 ms` per frame+gap), then sends `1`–`4` `0x00` release frames upon button release.
+- **Measured tap vs. dim-ramp threshold:** Empirical testing against two physical Minka Aire fans (Symbio and Clean) showed the transition from toggle to brightness ramping occurs right around **`25`–`27` consecutive frames (`~580`–`630 ms`)**:
+  - Below `~25` frames (`~580 ms`): toggles the light on/off.
+  - Around `26` frames (`~606 ms`): borderline—either toggles or ramps depending on exact timing/unit.
+  - `27+` frames (`~630 ms+`): enters brightness ramping instead of toggling.
+  - *Note:* This threshold is empirically measured on two units and is **not guaranteed** to be identical across all Minka Aire receivers—small variations in each receiver's internal RC oscillator or analog timing circuitry can shift the boundary by a few frames. Leave generous safety margins on both sides (e.g., `≤ 16` frames for reliable taps, `≥ 32` frames / `≥ 750 ms` for reliable dimming).
 - When the `Dimmer / On-Off` DIP switch is set to `On/Off`, the remote still streams the exact same repeated frames while held, but with **Bit 6 = `0`**, instructing the fan receiver to ignore dimming.
 
 ### Worked Example

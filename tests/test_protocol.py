@@ -72,7 +72,7 @@ class TestProtocolEncodingDecoding(unittest.TestCase):
                     self.assertEqual(decode_timings(pulses), [frame])
 
     def test_rf_command_burst_structure(self) -> None:
-        """Verify 8 command frames + 2 release frames with 11ms gaps."""
+        """Verify 16 command frames + 4 release frames with 11ms gaps."""
         rf_cmd = RC400RFCommand(
             dip_code=0b11011,
             dimmer_mode=True,
@@ -91,7 +91,7 @@ class TestProtocolEncodingDecoding(unittest.TestCase):
             else:
                 self.assertLess(val, 0)
 
-        # Decoding the full burst recovers all 8 command + 2 release frames
+        # Decoding the full burst recovers all command + release frames
         decoded = decode_timings(timings)
         self.assertEqual(len(decoded), total_frames)
         self.assertTrue(
@@ -100,7 +100,7 @@ class TestProtocolEncodingDecoding(unittest.TestCase):
         self.assertTrue(
             all(f.command == RC400CommandCode.RELEASE for f in decoded[DEFAULT_COMMAND_REPEATS:])
         )
-        self.assertAlmostEqual(rf_cmd.duration_seconds, 0.233, delta=0.01)
+        self.assertAlmostEqual(rf_cmd.duration_seconds, 0.466, delta=0.01)
 
     def test_decode_tolerates_clock_drift_and_leading_trailing_gaps(self) -> None:
         """Handles +12% RC clock drift (up to 373us / 747us) and idle spaces."""

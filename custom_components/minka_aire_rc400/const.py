@@ -52,18 +52,21 @@ FREQUENCY_HZ: Final = 303_875_000
 BASE_UNIT_US: Final = 333
 LONG_UNIT_US: Final = 667
 INTER_FRAME_GAP_US: Final = 11_000
-DEFAULT_COMMAND_REPEATS: Final = 8
-DEFAULT_RELEASE_REPEATS: Final = 2
+DEFAULT_COMMAND_REPEATS: Final = 16
+DEFAULT_RELEASE_REPEATS: Final = 4
 FRAME_BIT_COUNT: Final = 12
 FRAME_PULSE_COUNT: Final = 1 + FRAME_BIT_COUNT * 2  # 25 pulses per frame
 
 # RX burst handling & TX echo suppression
-# One frame + gap is ~23.3 ms. Normal tap is 6-12 frames (~140-280 ms).
+# One frame + gap is ~23.3 ms. Normal tap is 6-12 frames (~140-280 ms);
+# hold-to-dim empirically begins around ~25-27 frames (~580-630 ms).
 FRAME_PERIOD_S: Final = (37 * BASE_UNIT_US + INTER_FRAME_GAP_US) / 1_000_000  # ~0.0233s
 TX_ECHO_SUPPRESS_MARGIN_S: Final = 0.50
 TX_PACING_MARGIN_S: Final = 0.08
 RX_BURST_IDLE_TIMEOUT_S: Final = 0.20
-RX_DIM_HOLD_THRESHOLD_S: Final = 0.55
+RX_DIM_HOLD_THRESHOLD_S: Final = 0.60
 RX_DEDUPE_COOLDOWN_S: Final = 0.30
 REMOTE_DETECT_TIMEOUT_S: Final = 30.0
 REMOTE_DETECT_MIN_FRAMES: Final = 2
+HOLD_LIGHT_MIN_DURATION_MS: Final = 750
+HOLD_LIGHT_MAX_DURATION_MS: Final = 5000

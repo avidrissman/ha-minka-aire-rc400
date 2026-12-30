@@ -131,7 +131,7 @@
           "name": "Fan device"
         },
         "duration_ms": {
-          "description": "How long to hold the light button in milliseconds (500-5000 ms).",
+          "description": "How long to hold the light button in milliseconds (750-5000 ms; shorter bursts toggle instead of dimming).",
           "name": "Hold duration"
         },
         "light": {

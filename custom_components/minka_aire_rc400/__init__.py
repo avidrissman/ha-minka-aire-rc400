@@ -20,6 +20,8 @@ from .const import (
     ATTR_LIGHT_ON,
     ATTR_UPLIGHT_ON,
     DOMAIN,
+    HOLD_LIGHT_MAX_DURATION_MS,
+    HOLD_LIGHT_MIN_DURATION_MS,
     SERVICE_HOLD_LIGHT,
     SERVICE_SYNC_STATE,
     SPEED_COUNT,
@@ -55,7 +57,10 @@ _HOLD_LIGHT_SCHEMA = probatio.Schema(
             ["downlight", "uplight"]
         ),
         probatio.Optional(ATTR_DURATION_MS, default=1000): probatio.All(
-            probatio.Coerce(int), probatio.Range(min=500, max=5000)
+            probatio.Coerce(int),
+            probatio.Range(
+                min=HOLD_LIGHT_MIN_DURATION_MS, max=HOLD_LIGHT_MAX_DURATION_MS
+            ),
         ),
     }
 )

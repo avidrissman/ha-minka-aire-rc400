@@ -58,7 +58,7 @@ Call `minka_aire_rc400.sync_state` targeting your fan device to update Home Assi
 
 ### `minka_aire_rc400.hold_light`
 
-Sends a sustained light-button hold (`500`–`5000 ms`) with Bit 6 (`dimmer_mode`) enabled to ramp brightness on dimmer-capable fans.
+Sends a sustained light-button hold (`750`–`5000 ms`) with Bit 6 (`dimmer_mode`) enabled to ramp brightness on dimmer-capable fans.
 
 ## Technical Documentation
 
