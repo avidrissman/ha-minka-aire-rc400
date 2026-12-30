@@ -6,7 +6,7 @@ Reverse-engineered and hardware-verified against two physical Minka Aire ceiling
 
 | Parameter | Value | Notes |
 |---|---|---|
-| **Carrier Frequency** | `303.825 MHz` | Nominal SAW resonator frequency; FCC filings measure `303.82 MHz` ([CHQ7084T](https://fccid.io/CHQ7084T), Rhine Electronics) and `303.808 MHz` ([2AHC3CR400T](https://fccid.io/2AHC3CR400T), Champ Ray). Fixed carrier; the remote’s “frequency” DIP switches set the digital address bits, not the RF carrier. |
+| **Carrier Frequency** | `303.825 MHz` | Fixed carrier; the remote’s “frequency” DIP switches set the digital address bits, not the RF carrier. |
 | **Modulation** | `ASK / OOK` | On-Off Keying (100% carrier duty cycle on TX). |
 | **Base Unit (`1T`)** | `333 µs` | Measured `~325 µs`–`345 µs` across two remotes; drifts up to `~367 µs` during a 4.5 s hold. Receivers tolerate ±15%+. |
 | **Long Unit (`2T`)** | `667 µs` | `2 × 1T` |
@@ -14,7 +14,7 @@ Reverse-engineered and hardware-verified against two physical Minka Aire ceiling
 | **Inter-Frame Gap** | `~11 ms` | Silence (LOW) between repeated frames. |
 
 > [!IMPORTANT]
-> The frequency `303.825 MHz` is **not** a typo for `303.875 MHz`. Although the Champ Ray (`2AHC3CR400T`) FCC filing lists `303.875 MHz` on its cover page (and the Rhine `CHQ7084T` filing simply lists `303 MHz`), the Rohde & Schwarz analyzer measurements inside both reports tell a different story:
+> The frequency `303.825 MHz` is **not** a typo for `303.875 MHz`. Although the Champ-Ray ([`2AHC3CR400T`](https://fccid.io/2AHC3CR400T)) FCC filing lists `303.875 MHz` on its cover page (and the Rhine Electronic [`CHQ7084T`](https://fccid.io/CHQ7084T) filing simply lists `303 MHz`), the Rohde & Schwarz analyzer measurements inside both reports tell a different story:
 > - `2AHC3CR400T` measured a fundamental peak at **`303.808 MHz`** with a `51 kHz` 20 dB bandwidth (`303.782–303.833 MHz`, putting `303.875 MHz` outside its own passband).
 > - `CHQ7084T` measured a fundamental peak at **`303.820 MHz`** with a `132 kHz` 20 dB bandwidth (`303.762–303.894 MHz`, midpoint `303.828 MHz`).
 >
