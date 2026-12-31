@@ -68,6 +68,33 @@ Sends a sustained light-button hold (`750`–`5000 ms`) with Bit 6 (`dimmer_mode
 - **[RC400 RF Protocol Specification](docs/PROTOCOL.md)**: Reverse-engineered 12-bit pulse-width protocol, complete command table, and timing verification.
 - **[ESPHome 303.825 MHz RF Bridge Guide](docs/RF_BRIDGE.md)**: Parts list, GPIO wiring, and ESPHome `ir_rf_proxy` YAML.
 
+## Verified hardware
+
+This integration has been tested against the Clean (`F684L`) and Symbio (`F828`) fans. It should be compatible with these other fans; please try it out and let me know if it works for you!
+
+- Artemis (`F803DL`)
+- Artemis IV (`F903L`)
+- Artemis XL5 (`F905L`)
+- Barn (`F864L`)
+- Bling (`F902L`)
+- Cone (`F541L`)
+- Dreamstar (`F788`)
+- Geant (`F988`)
+- Gear (`F736L`)
+- Shade (`F683L`)
+- Simple 44″ (`F786`)
+- Simple 52″ (`F787`)
+- Slant (`F410L`)
+- Slipstream (`F888L`)
+- Spectre (`F726`)
+- Swept (`F543L`)
+- Timber 68″ (`F747L`)
+- Triple (`F832L`)
+- Wave II (`F846`)
+- Windmollen (`F870`)
+- Xtreme (`F887`)
+- Xtreme H2O (`F896-65`, `F896-84`)
+
 ## License
 
 BSD 3-Clause License. See [LICENSE](LICENSE).
