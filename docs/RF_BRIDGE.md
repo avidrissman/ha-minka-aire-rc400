@@ -1,6 +1,6 @@
 # Building an ESPHome 303.825 MHz RF Bridge
 
-This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant’s native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
+This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant’s native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire ceiling fans controlled by the RC400 remote.
 
 ![Ebyte E07-M1101D-SMA clone](board.jpg)
 

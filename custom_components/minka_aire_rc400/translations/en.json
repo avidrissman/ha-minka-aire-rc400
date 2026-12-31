@@ -1,7 +1,7 @@
 {
   "config": {
     "abort": {
-      "already_configured": "A Minka Aire RC400 fan with this DIP code is already configured on this transmitter.",
+      "already_configured": "A Minka Aire ceiling fan with this DIP code is already configured on this transmitter.",
       "no_compatible_transmitters": "No RF transmitter supporting {frequency} ({modulation}) was found. Make sure your 303.825 MHz RF bridge is set up in Home Assistant.",
       "no_transmitters": "No Radio Frequency transmitters are configured in Home Assistant. Set up an ESPHome RF proxy first.",
       "reconfigure_successful": "Reconfiguration was successful."
@@ -69,7 +69,7 @@
           "transmitter": "The 303.825 MHz RF transmitter entity used to send commands to this fan."
         },
         "description": "Update the RF bridge, DIP switch settings, or light configuration for this fan.",
-        "title": "Reconfigure Minka Aire RC400 fan"
+        "title": "Reconfigure Minka Aire ceiling fan (RC400 remote)"
       },
       "user": {
         "data": {
@@ -84,8 +84,8 @@
           "receiver": "Optional 303.825 MHz RF receiver to auto-detect your remote's DIP code and keep state in sync when the physical remote is used.",
           "transmitter": "The 303.825 MHz RF transmitter entity used to send commands to this fan."
         },
-        "description": "Select the 303.825 MHz RF bridge and light configuration for your Minka Aire RC400 ceiling fan.",
-        "title": "Add Minka Aire RC400 fan"
+        "description": "Select the 303.825 MHz RF bridge and light configuration for your Minka Aire ceiling fan (RC400 remote).",
+        "title": "Add Minka Aire ceiling fan (RC400 remote)"
       }
     }
   },
@@ -107,10 +107,10 @@
       "message": "Device {device_id} was not found in the device registry."
     },
     "device_not_loaded": {
-      "message": "Minka Aire RC400 device {device_id} is not currently loaded."
+      "message": "Minka Aire ceiling fan {device_id} is not currently loaded."
     },
     "no_light_configured": {
-      "message": "This Minka Aire RC400 fan is configured with no light."
+      "message": "This Minka Aire ceiling fan is configured with no light."
     }
   },
   "selector": {
@@ -127,7 +127,7 @@
       "description": "Transmit a sustained light-button press to ramp light brightness on dimmer-enabled fans.",
       "fields": {
         "device_id": {
-          "description": "The Minka Aire RC400 fan device.",
+          "description": "The Minka Aire ceiling fan device.",
           "name": "Fan device"
         },
         "duration_ms": {
@@ -142,10 +142,10 @@
       "name": "Hold light (dim)"
     },
     "sync_state": {
-      "description": "Update Home Assistant's tracked state for a Minka Aire RC400 fan without sending any RF signal. Useful if a toggle command (light or direction) gets out of sync with the physical fan.",
+      "description": "Update Home Assistant's tracked state for a Minka Aire ceiling fan without sending any RF signal. Useful if a toggle command (light or direction) gets out of sync with the physical fan.",
       "fields": {
         "device_id": {
-          "description": "The Minka Aire RC400 fan device to resynchronize.",
+          "description": "The Minka Aire ceiling fan to resynchronize.",
           "name": "Fan device"
         },
         "direction": {

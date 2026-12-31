@@ -1,7 +1,7 @@
 [project]
 name = "ha-minka-aire-rc400"
 version = "0.1.0"
-description = "Home Assistant custom integration for Minka Aire RC400 ceiling fans over native RF proxy"
+description = "Home Assistant custom integration for Minka Aire ceiling fans (RC400 remote)"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.14"

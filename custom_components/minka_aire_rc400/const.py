@@ -8,7 +8,7 @@ from typing import Final
 DOMAIN: Final = "minka_aire_rc400"
 
 MANUFACTURER: Final = "Minka Aire"
-MODEL: Final = "RC400"
+MODEL: Final = "Ceiling fan (RC400 remote)"
 
 # Configuration keys
 CONF_TRANSMITTER: Final = "transmitter"

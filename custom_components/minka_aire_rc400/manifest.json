@@ -1,10 +1,16 @@
 {
   "domain": "minka_aire_rc400",
-  "name": "Minka Aire RC400",
-  "categories": ["climate.fans_ventilation"],
-  "codeowners": ["@avidrissman"],
+  "name": "Minka Aire ceiling fan (RC400 remote)",
+  "categories": [
+    "climate.fans_ventilation"
+  ],
+  "codeowners": [
+    "@avidrissman"
+  ],
   "config_flow": true,
-  "dependencies": ["radio_frequency"],
+  "dependencies": [
+    "radio_frequency"
+  ],
   "documentation": "https://github.com/avidrissman/ha-minka-aire-rc400",
   "integration_type": "device",
   "iot_class": "assumed_state",

@@ -1,4 +1,4 @@
-# Minka Aire RC400 for Home Assistant
+# Minka Aire ceiling fan (RC400 remote) for Home Assistant
 
 [![Validate](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml/badge.svg)](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml)
 
@@ -33,7 +33,7 @@ Or add it manually:
 1. Open **Settings → Marketplace** in Home Assistant.
 2. Click **Add from link** in the top right.
 3. Enter `https://github.com/avidrissman/ha-minka-aire-rc400` and click **Add**.
-4. Open **Minka Aire RC400** in the Marketplace and click **Install**.
+4. Open **Minka Aire ceiling fan (RC400 remote)** in the Marketplace and click **Install**.
 5. Restart Home Assistant if prompted.
 
 ### Manual Installation
@@ -43,13 +43,13 @@ Copy `custom_components/minka_aire_rc400` into your Home Assistant `config/custo
 ## Configuration
 
 1. Go to **Settings → Devices & services → Add integration**.
-2. Search for **Minka Aire RC400**.
+2. Search for **Minka Aire ceiling fan (RC400 remote)**.
 3. Enter a name for your fan, select your **303.825 MHz RF transmitter** (and optionally your **RF receiver** for remote auto-detection and state sync), and choose your fan’s **light configuration** (`Single light`, `Dual lights`, or `No light`).
 4. Either:
    - Choose **Detect automatically from remote** and press any button on your physical RC400 remote, **or**
    - Choose **Enter DIP switches manually** and enter the 5-bit pairing DIP code from inside your remote’s battery compartment (read left to right, `1` = up/on, `0` = down/off, e.g. `11011`) along with the `Dimmer / On-Off` switch state.
 
-Repeat **Add integration** for each Minka Aire RC400 fan in your home. You can change any fan’s RF bridge, DIP code, dimmer mode, or light configuration later via **Reconfigure** on the integration entry.
+Repeat **Add integration** for each RC400 remote-controlled ceiling fan in your home. You can change any fan’s RF bridge, DIP code, dimmer mode, or light configuration later via **Reconfigure** on the integration entry.
 
 ## Actions (Services)
 
