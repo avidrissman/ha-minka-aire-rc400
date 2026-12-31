@@ -1,6 +1,5 @@
 # Minka Aire RC400 for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 [![Validate](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml/badge.svg)](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml)
 
 A Home Assistant custom integration for **Minka Aire** ceiling fans controlled by the **RC400** 303.825 MHz RF remote, built on Home Assistant’s native **`radio_frequency`** proxy platform (no Bond Bridge or hardcoded ESPHome YAML scripts required).
@@ -23,15 +22,19 @@ A Home Assistant custom integration for **Minka Aire** ceiling fans controlled b
 
 1. **Home Assistant 2026.11.0 or newer** (required for the native `radio_frequency` platform with transmitter and receiver support).
 2. A **303.825 MHz ASK/OOK RF bridge** exposed to Home Assistant as `radio_frequency` entities.
-   - See **[Building an ESPHome 303.825 MHz RF Bridge](docs/RF_BRIDGE.md)** for a complete parts list (~$10 ESP32 + CC1101), wiring diagram, and copy-paste ESPHome configuration.
+   - See **[Building an ESPHome 303.825 MHz RF Bridge](docs/RF_BRIDGE.md)** for a parts list, wiring diagram, and copy-paste ESPHome configuration.
 
-## Installation (HACS)
+## Installation (Home Assistant Marketplace)
 
-1. Open **HACS** in Home Assistant.
-2. Click the three-dot menu (**⋮**) in the top right and select **Custom repositories**.
-3. Add `https://github.com/avidrissman/ha-minka-aire-rc400` with category **Integration**.
-4. Search for **Minka Aire RC400** in HACS and click **Download**.
-5. Restart Home Assistant.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=avidrissman&repository=ha-minka-aire-rc400&category=integration)
+
+Or add it manually:
+
+1. Open **Settings → Marketplace** in Home Assistant.
+2. Click **Add from link** in the top right.
+3. Enter `https://github.com/avidrissman/ha-minka-aire-rc400` and click **Add**.
+4. Open **Minka Aire RC400** in the Marketplace and click **Install**.
+5. Restart Home Assistant if prompted.
 
 ### Manual Installation
 
