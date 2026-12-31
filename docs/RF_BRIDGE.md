@@ -2,10 +2,13 @@
 
 This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Home Assistant’s native `radio_frequency` platform, tuned to **303.825 MHz (ASK/OOK)** for Minka Aire RC400 ceiling fans.
 
-![ESP32 + CC1101 RF Bridge](board.jpg)
+![Ebyte E07-M1101D-SMA clone](board.jpg)
 
-> [!NOTE]
-> Home Assistant’s `radio_frequency` platform supports multiple RF bridges side-by-side, both across different frequencies (e.g., alongside an existing 433.92 MHz bridge) and multiple 303.825 MHz bridges in different rooms. Integrations filter transmitters and receivers automatically by frequency, and each fan can be assigned to its closest bridge.
+Figure 1: An Ebyte E07-M1101D-SMA clone
+
+![Completed bridge](box.jpg)
+
+Figure 2: A completed bridge in a project box.
 
 ---
 
@@ -26,18 +29,18 @@ This guide walks through building an inexpensive ESP32 + CC1101 RF bridge for Ho
 > [!CAUTION]
 > **Power the CC1101 from `3V3` only.** Connecting `VCC` to `VIN` / `5V` will permanently destroy the CC1101 chip.
 
-On a standard 30-pin ESP32 DevKit (and matching 30-pin screw-terminal breakouts), all 8 pins sit conveniently along the right-hand rail. Check the silkscreen on your CC1101 module carefully, as 2×4 header pin layouts vary between Ebyte boards and clones.
+On a standard 30-pin ESP32 devkit all 8 pins sit conveniently along the right-hand rail. The table below lists the pinouts for the Ebyte E07-M1101D-SMA module and clones. Please be sure to double check the pinouts for your specific module, especially if you have a clone or different brand.
 
-| CC1101 Pin | ESP32 Pin | GPIO | Function |
+| E07-M1101D-SMA pin | ESP32 devkit pin | GPIO | Function |
 |---|---|---|---|
-| `VCC` | `3V3` | — | **3.3 V power only** |
-| `GND` | `GND` | — | Ground |
-| `SCK` / `CLK` | `D18` | `GPIO18` | SPI Clock |
-| `MISO` / `SO` | `D19` | `GPIO19` | SPI MISO |
-| `MOSI` / `SI` | `D23` | `GPIO23` | SPI MOSI |
-| `CSN` / `CS` | `D5` | `GPIO5` | SPI Chip Select |
-| `GDO0` | `D4` | `GPIO4` | TX data (`remote_transmitter`) |
-| `GDO2` | `D21` | `GPIO21` | RX data (`remote_receiver`) |
+| `GND` (1) | `GND` | — | Ground |
+| `VCC` (2) | `3V3` | — | **3.3 V power only** |
+| `GDO0` (3) | `D4` | `GPIO4` | TX data (`remote_transmitter`) |
+| `CSN` / `CS` (4) | `D5` | `GPIO5` | SPI Chip Select |
+| `SCK` / `CLK` (5) | `D18` | `GPIO18` | SPI Clock |
+| `MOSI` / `SI` (6) | `D23` | `GPIO23` | SPI MOSI |
+| `MISO` / `SO` / `GDO1` (7) | `D19` | `GPIO19` | SPI MISO |
+| `GDO2` (8) | `D21` | `GPIO21` | RX data (`remote_receiver`) |
 
 Screw the SMA antenna onto the CC1101 module **before** powering on the ESP32.
 
