@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml/badge.svg)](https://github.com/avidrissman/ha-minka-aire-rc400/actions/workflows/validate.yml)
 
-A Home Assistant custom integration for **Minka Aire** ceiling fans controlled by the **RC400** 303.825 MHz RF remote, built on Home Assistant’s native **`radio_frequency`** proxy platform (no Bond Bridge or hardcoded ESPHome YAML scripts required).
+A Home Assistant custom integration for **Minka Aire** ceiling fans controlled by the **RC400** 303.825 MHz RF remote (and optional **WC400** wall control), built on Home Assistant’s native **`radio_frequency`** proxy platform (no Bond Bridge or hardcoded ESPHome YAML scripts required).
 
 ## Features
 
@@ -70,7 +70,7 @@ Sends a sustained light-button hold (`750`–`5000 ms`) with Bit 6 (`dimmer_mode
 
 ## Verified hardware
 
-This integration has been tested against the Clean (`F684L`) and Symbio (`F828`) fans. It should be compatible with these other fans; please try it out and let me know if it works for you!
+This integration has been verified as working with the Clean (`F684L`) and Symbio (`F828`) fans using RC400 remotes. It should also work with the optional **WC400** wall-mount control (untested) and these other RC400-compatible fans; please try it out and let me know if it works for you!
 
 - Artemis (`F803DL`)
 - Artemis IV (`F903L`)
