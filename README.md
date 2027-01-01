@@ -95,6 +95,8 @@ This integration has been verified as working with the Clean (`F684L`) and Symbi
 - Xtreme (`F887`)
 - Xtreme H2O (`F896-65`, `F896-84`)
 
+Have a 3-speed Minka Aire fan using the **RC120** (`DL-4103T02`) remote instead? Check out [spectrumjade/hass-minka-ceiling-fan](https://github.com/spectrumjade/hass-minka-ceiling-fan).
+
 ## License
 
 BSD 3-Clause License. See [LICENSE](LICENSE).
