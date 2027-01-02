@@ -98,10 +98,17 @@ When a user taps any button on the RC400 remote, it transmits:
 2. **Release burst:** Immediately followed by `1`–`4` frames of `(DIP, Dimmer, 0x00)` (preserving the same `DIP` and `Dimmer` bits), also separated by `~11 ms` gaps.
 
 **Hardware-verified TX recipe (confirmed working on two separate Minka Aire fans):**
-- `16` repetitions of the command frame (`11 ms` inter-frame gap, `~373 ms`) gives weak-signal links plenty of frames to lock on while staying well below the `~600 ms` hold-to-dim transition zone
+- `16` repetitions of the command frame (`11 ms` inter-frame gap, `~373 ms`) sits cleanly above both receivers’ minimum activation thresholds (`3`–`12` frames) while staying well below the `~600 ms` hold-to-dim transition zone
 - Followed by `4` repetitions of the `0x00` release frame (`11 ms` inter-frame gap, `~93 ms`)
 
-*(Note: Sending the release frames after a light toggle is important when Bit 6 = `1` so the receiver unambiguously sees a short tap rather than a hold-to-dim. Shorter bursts such as `8` command + `2` release frames also work at strong signal, but `16` + `4` improves weak-SNR reliability.)*
+*(Note: Sending the release frames after a light toggle is important when Bit 6 = `1` so the receiver unambiguously sees a short tap rather than a hold-to-dim.)*
+
+### Minimum Activation Threshold (Observed Variance Across Receivers)
+Empirical frame-count sweeps on light toggles (`dimmer_mode = 1`) showed a notable difference between receiver generations:
+- **Symbio (`F828`, shipped with the Rhine `CHQ7084T`):** `1`–`2` command frames are ignored; **`3` command frames** (`~70 ms`) + at least `1` release frame (or `4` command frames with `0` release frames) reliably toggles the light.
+- **Clean (`F684L`, shipped with the Champ Ray `2AHC3CR400T`):** `2`–`10` command frames are ignored; `11` frames (`~256 ms`) is borderline; **`12+` command frames** (`~280 ms+`) + release frames reliably toggles the light.
+
+Because different Minka Aire receiver generations require anywhere from `~3` to `~12` frames before acting on a press, passive RF reception is inherently **best-effort**: a very brief tap on a physical remote can be decoded by a nearby CC1101 receiver while still being too short for the ceiling fan to react.
 
 ### Hold-to-Dim Behavior
 - When holding a light button (`0x01` or `0x09`), the remote repeats the exact same command frame continuously for the duration of the hold (~43 frames/second at `~23.3 ms` per frame+gap), then sends `1`–`4` `0x00` release frames upon button release.

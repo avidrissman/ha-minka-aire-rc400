@@ -138,28 +138,65 @@ class TestProtocolEncodingDecoding(unittest.TestCase):
 
 
 class TestRxBurstTracker(unittest.TestCase):
-    """Verify RX frame deduplication and tap vs hold-to-dim detection."""
+    """Verify RX frame deduplication, min-frame threshold, and tap vs dim-hold."""
 
-    def test_speed_press_emits_once_immediately(self) -> None:
+    def test_speed_press_emits_once_after_min_frames(self) -> None:
         tracker = RC400RxBurstTracker()
         speed_frame = RC400Frame(0b11011, True, RC400CommandCode.SPEED_4)
         release = RC400Frame(0b11011, True, RC400CommandCode.RELEASE)
 
-        events = tracker.process_frame(speed_frame, now=1.00)
+        # Sub-threshold frames (1 and 2) do not emit yet
+        self.assertEqual(tracker.process_frame(speed_frame, now=1.00), [])
+        self.assertEqual(tracker.process_frame(speed_frame, now=1.023), [])
+
+        # Reaching RX_MIN_TAP_FRAMES (3) emits once immediately
+        events = tracker.process_frame(speed_frame, now=1.046)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0].command, RC400CommandCode.SPEED_4)
         self.assertEqual(events[0].event_type, RxEventType.TAP)
 
         # Repeated frames in same press produce no extra events
-        for i in range(1, 8):
+        for i in range(3, 8):
             self.assertEqual(tracker.process_frame(speed_frame, now=1.00 + i * 0.023), [])
         # Release frames finalize silently
         self.assertEqual(tracker.process_frame(release, now=1.20), [])
         self.assertEqual(tracker.process_frame(release, now=1.22), [])
 
-        # A second press after release emits again
-        events2 = tracker.process_frame(speed_frame, now=1.60)
+        # A second press after release requires 3 frames again
+        self.assertEqual(tracker.process_frame(speed_frame, now=1.60), [])
+        self.assertEqual(tracker.process_frame(speed_frame, now=1.623), [])
+        events2 = tracker.process_frame(speed_frame, now=1.646)
         self.assertEqual(len(events2), 1)
+
+    def test_sub_threshold_brief_taps_ignored(self) -> None:
+        """1- and 2-frame bursts are ignored for both light and non-light commands."""
+        tracker = RC400RxBurstTracker()
+        light_dim = RC400Frame(0b11011, True, RC400CommandCode.BOTTOM_LIGHT)
+        light_nodim = RC400Frame(0b11011, False, RC400CommandCode.BOTTOM_LIGHT)
+        speed = RC400Frame(0b11011, True, RC400CommandCode.SPEED_2)
+        release = RC400Frame(0b11011, True, RC400CommandCode.RELEASE)
+
+        # 1-frame and 2-frame dimmer-mode light taps -> ignored on release/flush
+        self.assertEqual(tracker.process_frame(light_dim, now=1.00), [])
+        self.assertEqual(tracker.process_frame(release, now=1.03), [])
+
+        self.assertEqual(tracker.process_frame(light_dim, now=2.00), [])
+        self.assertEqual(tracker.process_frame(light_dim, now=2.023), [])
+        self.assertEqual(tracker.process_frame(release, now=2.05), [])
+
+        self.assertEqual(tracker.process_frame(light_dim, now=3.00), [])
+        self.assertEqual(tracker.process_frame(light_dim, now=3.023), [])
+        self.assertEqual(tracker.flush(now=3.30), [])
+
+        # 2-frame non-dimmer light tap -> ignored
+        self.assertEqual(tracker.process_frame(light_nodim, now=4.00), [])
+        self.assertEqual(tracker.process_frame(light_nodim, now=4.023), [])
+        self.assertEqual(tracker.process_frame(release, now=4.05), [])
+
+        # 2-frame fan speed tap -> ignored
+        self.assertEqual(tracker.process_frame(speed, now=5.00), [])
+        self.assertEqual(tracker.process_frame(speed, now=5.023), [])
+        self.assertEqual(tracker.process_frame(release, now=5.05), [])
 
     def test_dimmer_mode_light_short_tap_vs_hold(self) -> None:
         tracker = RC400RxBurstTracker()
@@ -194,17 +231,19 @@ class TestRxBurstTracker(unittest.TestCase):
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0].event_type, RxEventType.DIM_HOLD)
 
-    def test_dimmer_off_light_emits_tap_immediately(self) -> None:
-        """When Bit 6 = 0 (On/Off switch), holding does not dim -> immediate TAP."""
+    def test_dimmer_off_light_emits_tap_after_min_frames(self) -> None:
+        """When Bit 6 = 0 (On/Off switch), holding does not dim -> emits TAP on 3rd frame."""
         tracker = RC400RxBurstTracker()
         light = RC400Frame(0b11011, False, RC400CommandCode.BOTTOM_LIGHT)
 
-        events = tracker.process_frame(light, now=1.0)
+        self.assertEqual(tracker.process_frame(light, now=1.00), [])
+        self.assertEqual(tracker.process_frame(light, now=1.023), [])
+        events = tracker.process_frame(light, now=1.046)
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0].event_type, RxEventType.TAP)
         self.assertFalse(tracker.has_pending_light)
         # Continued hold frames are deduplicated
-        for i in range(1, 30):
+        for i in range(3, 30):
             self.assertEqual(tracker.process_frame(light, now=1.0 + i * 0.023), [])
 
     def test_flush_emits_pending_light_when_release_dropped(self) -> None:

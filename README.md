@@ -13,7 +13,7 @@ A Home Assistant custom integration for **Minka Aire** ceiling fans controlled b
   - **Dual lights:** Exposes separate **Downlight** (`0x01`) and **Uplight** (`0x09`) entities tracked independently.
   - **No light:** Exposes only the fan entity.
 - **Automatic remote DIP detection:** During setup, press any button on your physical RC400 remote to auto-detect both its 5-bit DIP switch address and its `Dimmer / On-Off` switch position (or enter them manually).
-- **Passive physical remote sync:** When paired with an RF receiver entity, Home Assistant listens for your physical RC400 remote presses and keeps fan speed, direction, and light state in sync, including distinguishing short light taps (toggle) from long dim holds.
+- **Passive physical remote sync (best-effort):** When paired with an RF receiver entity, Home Assistant listens for your physical RC400 remote presses and attempts to keep fan speed, direction, and light state in sync, including distinguishing short light taps (toggle) from long dim holds. Because different fan receivers require different minimum press lengths to react (and RF packets can occasionally drop), passive sync is best-effort—if you rely on it, use normal, deliberate button presses on the remote rather than very quick taps, and use `minka_aire_rc400.sync_state` if state ever drifts.
 - **Assumed-state helpers:**
   - `minka_aire_rc400.sync_state`: Correct HA’s tracked fan speed, direction, or light state without transmitting any RF signal.
   - `minka_aire_rc400.hold_light`: Send a sustained light-button hold burst to ramp brightness on dimmer-enabled fans.

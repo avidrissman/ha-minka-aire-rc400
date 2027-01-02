@@ -131,17 +131,22 @@ class TestMinkaAireFan(unittest.IsolatedAsyncioTestCase):
     async def test_rx_sync_updates_fan_speed_and_direction(self) -> None:
         """Physical remote button presses update fan speed and direction."""
         frame = RC400Frame(0b11011, True, RC400CommandCode.SPEED_5)
-        results = self.hass.emit_rf_signal("radio_frequency.rf_rx", frame.encode_pulses())
-        self.assertEqual(results, [True])
+        for _ in range(3):
+            results = self.hass.emit_rf_signal(
+                "radio_frequency.rf_rx", frame.encode_pulses()
+            )
+            self.assertEqual(results, [True])
         self.assertTrue(self.fan.is_on)
         self.assertEqual(self.fan.percentage, 83)
 
         rev = RC400Frame(0b11011, True, RC400CommandCode.REVERSE)
-        self.hass.emit_rf_signal("radio_frequency.rf_rx", rev.encode_pulses())
+        for _ in range(3):
+            self.hass.emit_rf_signal("radio_frequency.rf_rx", rev.encode_pulses())
         self.assertEqual(self.fan.current_direction, DIRECTION_REVERSE)
 
         off = RC400Frame(0b11011, True, RC400CommandCode.FAN_OFF)
-        self.hass.emit_rf_signal("radio_frequency.rf_rx", off.encode_pulses())
+        for _ in range(3):
+            self.hass.emit_rf_signal("radio_frequency.rf_rx", off.encode_pulses())
         self.assertFalse(self.fan.is_on)
 
     async def test_restore_state_and_sync_state(self) -> None:
@@ -203,16 +208,24 @@ class TestMinkaAireLights(unittest.IsolatedAsyncioTestCase):
             # Brand-new light defaults to False (off), not None (unknown)
             self.assertFalse(light.is_on)
 
-            # Bottom Light tap toggles light ON
+            # Sub-threshold 2-frame tap is ignored so brief taps don't desync HA
             bottom = RC400Frame(0b11011, True, RC400CommandCode.BOTTOM_LIGHT)
             release = RC400Frame(0b11011, True, RC400CommandCode.RELEASE)
-            self.hass.emit_rf_signal("radio_frequency.rf_rx", bottom.encode_pulses())
+            for _ in range(2):
+                self.hass.emit_rf_signal("radio_frequency.rf_rx", bottom.encode_pulses())
+            self.hass.emit_rf_signal("radio_frequency.rf_rx", release.encode_pulses())
+            self.assertFalse(light.is_on)
+
+            # Bottom Light tap (>= 3 frames) toggles light ON
+            for _ in range(3):
+                self.hass.emit_rf_signal("radio_frequency.rf_rx", bottom.encode_pulses())
             self.hass.emit_rf_signal("radio_frequency.rf_rx", release.encode_pulses())
             self.assertTrue(light.is_on)
 
-            # Top Light tap toggles the SAME light OFF
+            # Top Light tap (>= 3 frames) toggles the SAME light OFF
             top = RC400Frame(0b11011, True, RC400CommandCode.TOP_LIGHT)
-            self.hass.emit_rf_signal("radio_frequency.rf_rx", top.encode_pulses())
+            for _ in range(3):
+                self.hass.emit_rf_signal("radio_frequency.rf_rx", top.encode_pulses())
             self.hass.emit_rf_signal("radio_frequency.rf_rx", release.encode_pulses())
             self.assertFalse(light.is_on)
         finally:
@@ -247,7 +260,8 @@ class TestMinkaAireLights(unittest.IsolatedAsyncioTestCase):
             # Physical Top Light tap toggles ONLY uplight
             top = RC400Frame(0b11011, True, RC400CommandCode.TOP_LIGHT)
             release = RC400Frame(0b11011, True, RC400CommandCode.RELEASE)
-            self.hass.emit_rf_signal("radio_frequency.rf_rx", top.encode_pulses())
+            for _ in range(3):
+                self.hass.emit_rf_signal("radio_frequency.rf_rx", top.encode_pulses())
             self.hass.emit_rf_signal("radio_frequency.rf_rx", release.encode_pulses())
             self.assertTrue(downlight.is_on)
             self.assertFalse(uplight.is_on)

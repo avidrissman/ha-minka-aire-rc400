@@ -28,6 +28,7 @@ from .const import (
     LONG_UNIT_US,
     RX_DEDUPE_COOLDOWN_S,
     RX_DIM_HOLD_THRESHOLD_S,
+    RX_MIN_TAP_FRAMES,
 )
 
 # Decoder tolerances (nominal 1T = 333 us, 2T = 667 us, 3T = 1000 us, gap ~11000 us).
@@ -337,24 +338,29 @@ class RC400RxBurstTracker:
     """Deduplicates repeated RX frames into clean logical button events.
 
     Design:
-    - Non-light commands (FAN_OFF, SPEED_1..6, REVERSE) emit immediately on the
-      first frame of a press and suppress duplicates until a RELEASE frame or
-      cooldown expires.
-    - Light commands when dimmer_mode=False emit immediately on the first frame
-      (toggle only, holding does not dim).
+    - Requires at least ``min_tap_frames`` identical command frames before
+      accepting a press, filtering out ultra-brief remote taps or glitches that
+      physical fan receivers ignore.
+    - Non-light commands (FAN_OFF, SPEED_1..6, REVERSE) and dimmer_mode=False
+      light presses emit as soon as ``min_tap_frames`` frames are received and
+      suppress subsequent duplicates until RELEASE or cooldown expires.
     - Light commands when dimmer_mode=True buffer until RELEASE or burst idle
       timeout so we accurately distinguish a short tap (toggle) from a
       hold-to-dim ramp (>= RX_DIM_HOLD_THRESHOLD_S -> DIM_HOLD).
     """
 
-    def __init__(self) -> None:
+    def __init__(self, min_tap_frames: int = RX_MIN_TAP_FRAMES) -> None:
         """Initialize the burst tracker."""
+        if min_tap_frames < 1:
+            raise ValueError("min_tap_frames must be >= 1")
+        self._min_tap_frames: int = min_tap_frames
         self._active_command: RC400CommandCode | None = None
         self._active_dimmer_mode: bool = False
         self._burst_start: float = 0.0
         self._last_frame_time: float = 0.0
         self._frame_count: int = 0
         self._pending_light: bool = False
+        self._emitted_active: bool = False
         self._last_emitted_command: RC400CommandCode | None = None
         self._last_emitted_time: float = 0.0
 
@@ -385,21 +391,24 @@ class RC400RxBurstTracker:
         ):
             self._last_frame_time = now
             self._frame_count += 1
-            return events
+        else:
+            # Starting a new burst.
+            self._active_command = cmd
+            self._active_dimmer_mode = frame.dimmer_mode
+            self._burst_start = now
+            self._last_frame_time = now
+            self._frame_count = 1
+            self._emitted_active = False
+            self._pending_light = cmd in LIGHT_COMMANDS and frame.dimmer_mode
 
-        # Starting a new burst.
-        self._active_command = cmd
-        self._active_dimmer_mode = frame.dimmer_mode
-        self._burst_start = now
-        self._last_frame_time = now
-        self._frame_count = 1
-
-        if cmd in LIGHT_COMMANDS and frame.dimmer_mode:
+        if self._pending_light:
             # Defer until RELEASE or idle timeout to separate tap vs hold-to-dim.
-            self._pending_light = True
             return events
 
-        self._pending_light = False
+        if self._emitted_active or self._frame_count < self._min_tap_frames:
+            return events
+
+        self._emitted_active = True
         # Guard against rare split bursts when RELEASE was dropped and gap > cooldown
         if (
             self._last_emitted_command == cmd
@@ -427,11 +436,16 @@ class RC400RxBurstTracker:
         self._active_command = None
         self._frame_count = 0
         self._pending_light = False
+        self._emitted_active = False
 
     def _finalize_burst(self, now: float) -> list[RC400RxEvent]:
         """Finalize the currently active burst and emit deferred light events."""
         events: list[RC400RxEvent] = []
-        if self._pending_light and self._active_command is not None:
+        if (
+            self._pending_light
+            and self._active_command is not None
+            and self._frame_count >= self._min_tap_frames
+        ):
             wall_duration = self._last_frame_time - self._burst_start
             frame_duration = max(0, self._frame_count - 1) * FRAME_PERIOD_S
             hold_duration = max(wall_duration, frame_duration)
@@ -453,4 +467,5 @@ class RC400RxBurstTracker:
         self._active_command = None
         self._frame_count = 0
         self._pending_light = False
+        self._emitted_active = False
         return events
