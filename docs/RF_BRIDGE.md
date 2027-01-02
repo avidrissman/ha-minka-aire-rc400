@@ -84,7 +84,9 @@ spi:
 
 cc1101:
   id: rf_transceiver
-  cs_pin: GPIO5
+  cs_pin:
+    number: GPIO5
+    ignore_strapping_warning: true
   frequency: 303.825MHz
   modulation_type: ASK/OOK
   output_power: 11
@@ -93,6 +95,7 @@ remote_transmitter:
   id: rf_tx
   pin: GPIO4
   carrier_duty_percent: 100%
+  non_blocking: true
   on_transmit:
     - cc1101.begin_tx: rf_transceiver
   on_complete:
